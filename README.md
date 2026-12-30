@@ -1,76 +1,57 @@
-# Monotone majority lower bound
+# Majority formula bounds
 
-[MajorityLower.lean](MajorityLower.lean) proves the main claim of the note
-*A lower bound from both ends of a pivotal edge*. For every natural number
-$n$ and every fan-in-two monotone AND/OR formula $F$ computing exact majority,
+Lean proofs of lower and upper bounds on the number of variable occurrences
+in binary Boolean formulas for exact majority. Constants are free. Both tie
+conventions are covered.
 
-$$
-\operatorname{leaves}(F)\ \ge\ \frac{(n/2)^{50857/20000}}{61000}.
-$$
+| Model | Lower bound | Upper bound |
+| --- | --- | --- |
+| Monotone AND/OR formulas | $(n/2)^{2.54285}/61000$ | $O(n^{\gamma})$ |
+| De Morgan formulas with negated literals allowed | $\Omega_c(n^2(\log n)^c)$ for every fixed $0<c<1/80$ | The monotone construction also computes majority in this model. |
 
-The exponent is exactly $2.54285$. Each variable occurrence counts once.
-Constants are free. A formula may repeat variables and the two children of
-a gate may depend on the same inputs.
+Here $\gamma=2+\log 2/\log(\sqrt{5}-1)\approx 5.27056$ is Valiant’s exponent.
 
-## Check the proof
+## Main results
 
-From this directory, run
+- [**Two-sided monotone bounds**](MajorityBounds.lean).
+  `MajorityBounds.monotone_bounds` proves that a minimum-leaf formula
+  satisfies both bounds in the first row. It uses the same formula type
+  and leaf count for both inequalities.
+- [**Monotone lower bound**](MajorityLower.lean).
+  `MajorityLower.majority_lower_bound` applies to every monotone formula.
+  The [proof guide](MONOTONE.md) explains the edge argument and the
+  sensitivity moment bound.
+- [**General lower bound**](general/GeneralMajority.lean).
+  `GeneralMajority.formula_bound` allows negative literals.
+  `GeneralMajority.one_hundredth` gives the instance $c=1/100$.
+  The [proof guide](general/README.md) describes the use of
+  [Anthropic’s Note 151](general/vendor/note151/README.md).
+- [**Threshold upper bounds**](ExplicitMajority/Ranks/EdgeRank.lean).
+  `ExplicitMajority.exists_threshold_le_pow` proves the size bound for
+  every threshold. The [gate construction](ExplicitMajority/Ranks/Gates.lean)
+  uses exhaustive search. The [upper-bound guide](ExplicitMajority/README.md)
+  also describes the partial formalization of a polynomial-time construction
+  and lists the hypotheses of its [global theorem](ExplicitMajority/Global/Construction.lean).
+
+## Build
+
+Install [Elan](https://github.com/leanprover/elan). The two Lake packages
+pin different Lean and Mathlib versions. From the repository root, fetch
+the caches once and build the proofs and axiom checks.
 
 ```sh
-lake --wfail build
-lake env leanchecker -v ExplicitMajority MajorityLower MajorityLowerChecks
+lake exe cache get
+(cd general && lake exe cache get)
+./check.sh
 ```
 
-The first command builds the proofs and the [axiom checks](MajorityLowerChecks.lean).
-The second replays the declarations in these modules through Lean's kernel.
-The axiom checks require exactly `propext`, `Classical.choice` and `Quot.sound`.
+Run `./check.sh --replay` to also replay the compiled declarations through
+Lean’s kernel. Set `LEAN_NUM_THREADS` to reduce parallelism on a machine
+with limited memory.
 
-The project pins Lean 4.35.0-rc2 and Mathlib in the toolchain and Lake manifest.
-On a fresh checkout with Elan, run `lake exe cache get` before the build to
-download cached Mathlib objects. The two source files under
-[ExplicitMajority](ExplicitMajority) are unchanged copies from the upper-bound
-project `explicit-majority-formulas` at commit
-`51d729b070362bd6ba4802895d814496925a6714`. No other checkout is required.
+| Package | Lean | Build separately |
+| --- | --- | --- |
+| Root, monotone lower and upper bounds | 4.35.0-rc2 | `lake --wfail build` |
+| [General lower bound](general/) | 4.34.1 | `(cd general && lake --wfail build)` |
 
-## Statements
-
-All four theorems are in the `MajorityLower` namespace.
-
-| Theorem | Statement |
-| --- | --- |
-| `majority_lower_bound` | The displayed bound for either strict or weak majority. The choice of convention applies to the entire truth table. |
-| `central_threshold_lower_bound` | The same bound with the lower of the two boundary weights given explicitly. |
-| `uniform_moment_lower_bound` | For any monotone formula, the uniform average of the $2.54285$ power of sensitivity is at most the number of variable leaves. |
-| `and_subadditive` | The edge-corrected score is subadditive at every AND gate under the allowed vertex weights. |
-
-## Reading the proof
-
-1. [Basic](MajorityLower/Basic.lean) defines the cube, pivotal coordinates and
-   score. Each edge appears in both orientations, with a factor of $1/2$.
-   Reflection gives OR subadditivity. Induction charges a fixed price per variable.
-2. [Layers](MajorityLower/Layers.lean) chooses unnormalized weights that decrease
-   geometrically away from the two central layers. The total weight cancels,
-   giving the factor $1/61000$.
-3. [Payments](MajorityLower/Payments.lean) states the two real inequalities
-   `PoolLaw` and `SquareLaw`. [Geometry](MajorityLower/Geometry.lean),
-   [Top](MajorityLower/Top.lean) and [Transport](MajorityLower/Transport.lean)
-   reduce gate subadditivity to them by summing over the Boolean cube.
-4. [Pool](MajorityLower/Pool.lean) proves the first inequality using a correction
-   proportional to the difference between a mean and an individual count. The
-   corrections sum to zero. [Numbers](MajorityLower/Numbers.lean) and
-   [Constants](MajorityLower/Constants.lean) reduce rational power comparisons
-   to integer inequalities checked by the kernel.
-5. [Shape](MajorityLower/Shape.lean), [Deficit](MajorityLower/Deficit.lean)
-   and [Estimates](MajorityLower/Estimates.lean) use the mean value theorem and
-   curvature bounds for symmetric powers. [Means](MajorityLower/Means.lean)
-   and [Bottom](MajorityLower/Bottom.lean) compare the two power means.
-   [Gain](MajorityLower/Gain.lean), [Total](MajorityLower/Total.lean),
-   [Normalize](MajorityLower/Normalize.lean) and [Square](MajorityLower/Square.lean)
-   combine the cases and restore the original scale, proving `SquareLaw`.
-
-The proof fixes $u=0.0155319$, uses $1.91282965$ as the Young inequality
-coefficient and takes $K=3.827391$ as a rational upper bound for $2^q-2$.
-The last minimization uses a tangent bound at $1.41421356$. These choices
-change internal estimates while preserving the exponent and prefactor.
-All numerical comparisons are part of the proof. The Python checker is
-independent of this build.
+The original `MajorityLower` package name and import paths are preserved.

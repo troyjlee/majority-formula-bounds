@@ -1,7 +1,7 @@
 name = "MajorityLower"
 version = "0.1.0"
-description = "Lower bound on the variable leaves of monotone majority formulas"
-defaultTargets = ["MajorityLower", "MajorityLowerChecks"]
+description = "Lower and upper bounds on the size of monotone majority formulas"
+defaultTargets = ["MajorityLower", "MajorityLowerChecks", "ExplicitMajority", "ExplicitMajorityChecks", "MajorityBounds"]
 
 [[require]]
 name = "mathlib"
@@ -10,7 +10,6 @@ rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
 [[lean_lib]]
 name = "ExplicitMajority"
-roots = ["ExplicitMajority.Formula.Basic", "ExplicitMajority.Threshold"]
 [lean_lib.leanOptions]
 autoImplicit = false
 
@@ -21,5 +20,15 @@ autoImplicit = false
 
 [[lean_lib]]
 name = "MajorityLowerChecks"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "ExplicitMajorityChecks"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "MajorityBounds"
 [lean_lib.leanOptions]
 autoImplicit = false
