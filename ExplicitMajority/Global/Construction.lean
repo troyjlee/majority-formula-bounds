@@ -86,8 +86,8 @@ theorem cap_lt_of_lt_rounds {n s : ℕ} (hs : s < P.rounds n) : P.cap s < n := b
 
 end Params
 
-/-- The data of the main construction, abstracted to what the global argument uses. -/
-structure Construction (P : Params) where
+/-- Layouts, initialization and round wiring before attaching a reader. -/
+structure Wiring (P : Params) where
   /-- Layout descriptions. -/
   Lay : Type
   /-- The number of wires of a layout; its wires are `Fin (size ℓ)`. -/
@@ -108,15 +108,13 @@ structure Construction (P : Params) where
   /-- The fixed wiring of one round, chosen from the layout and the incoming leaf counts. -/
   roundWiring : (ℓ : Lay) → (c : Fin (size ℓ) → ℕ) → Fin (size (roundLay ℓ c)) →
     Formula (Fin (size ℓ))
-  /-- The readout formula, chosen from the layout and the incoming leaf counts. -/
-  readout : (ℓ : Lay) → (Fin (size ℓ) → ℕ) → Formula (Fin (size ℓ))
 
-namespace Construction
+namespace Wiring
 
-variable {P : Params} (K : Construction P)
+variable {P : Params} (K : Wiring P)
 
-/-- What Lemmas 10 and 11 and the readout provide about states. -/
-structure Sound : Prop where
+/-- State invariants for initialization and a single round. -/
+structure Valid : Prop where
   init_baselines : ∀ t, K.baselines (K.initLay t) = P.B ^ t
   init_sound : ∀ (t : ℕ) (p : Fin (2 * P.cap t) → Bool),
     weight p = P.cap t ∨ weight p + 1 = P.cap t →
@@ -129,6 +127,27 @@ structure Sound : Prop where
       K.Budget (K.roundLay ℓ c) (fun w => (K.roundWiring ℓ c w).eval y) ∧
       signedDiff (K.high (K.roundLay ℓ c)) (fun w => (K.roundWiring ℓ c w).eval y) =
         ((P.B * P.d : ℕ) : ℤ) * signedDiff (K.high ℓ) y
+
+/-- Leaf charges before attaching the reader. -/
+structure Charges (κ₀ μ : ℝ) : Prop where
+  init_cost : ∀ t, (∑ w, ((K.initWiring t w).leaves : ℝ)) ≤ κ₀ * P.cap t
+  round_cost : ∀ (ℓ : K.Lay) (c : Fin (K.size ℓ) → ℕ),
+    (∑ w, (((K.roundWiring ℓ c w).charge c : ℕ) : ℝ)) ≤
+      ((P.B * P.d : ℕ) : ℝ) * μ * ∑ w, (c w : ℝ)
+
+end Wiring
+
+/-- The wiring with its final reader. -/
+structure Construction (P : Params) extends Wiring P where
+  /-- The readout formula, chosen from the layout and the incoming leaf counts. -/
+  readout : (ℓ : Lay) → (Fin (size ℓ) → ℕ) → Formula (Fin (size ℓ))
+
+namespace Construction
+
+variable {P : Params} (K : Construction P)
+
+/-- What Lemmas 10 and 11 and the readout provide about states. -/
+structure Sound : Prop extends Wiring.Valid K.toWiring where
   readout_accept : ∀ (ℓ : K.Lay) (c : Fin (K.size ℓ) → ℕ) (y : Fin (K.size ℓ) → Bool),
     K.Budget ℓ y → signedDiff (K.high ℓ) y = 0 → (K.readout ℓ c).eval y = true
   readout_reject : ∀ (ℓ : K.Lay) (c : Fin (K.size ℓ) → ℕ) (y : Fin (K.size ℓ) → Bool),
@@ -138,11 +157,8 @@ structure Sound : Prop where
 /-- The cost part: initialization costs at most `κ₀ C₀`, a round charges at most `B d · μ` times
 the incoming total (pre-copy multiplier `μ`, then `B d` copies), and the readout has weighted
 multiplier `ρ ℓ`. -/
-structure CostBound (κ₀ μ : ℝ) (ρ : K.Lay → ℝ) : Prop where
-  init_cost : ∀ t, (∑ w, ((K.initWiring t w).leaves : ℝ)) ≤ κ₀ * P.cap t
-  round_cost : ∀ (ℓ : K.Lay) (c : Fin (K.size ℓ) → ℕ),
-    (∑ w, (((K.roundWiring ℓ c w).charge c : ℕ) : ℝ)) ≤
-      ((P.B * P.d : ℕ) : ℝ) * μ * ∑ w, (c w : ℝ)
+structure CostBound (κ₀ μ : ℝ) (ρ : K.Lay → ℝ) : Prop
+    extends Wiring.Charges K.toWiring κ₀ μ where
   readout_cost : ∀ (ℓ : K.Lay) (c : Fin (K.size ℓ) → ℕ),
     (((K.readout ℓ c).charge c : ℕ) : ℝ) ≤ ρ ℓ * ∑ w, (c w : ℝ)
 

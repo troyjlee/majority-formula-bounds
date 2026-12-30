@@ -8,11 +8,13 @@ with `n^(α+o(1))` variable leaves, where `12.604366847215935 < α < 12.60436684
 The manuscript’s polynomial-time construction is **partially formalized**.
 The [threshold size bound](Ranks/EdgeRank.lean) at Valiant’s exponent and the
 [bounded-size threshold gates](Ranks/Gates.lean) are unconditional. The
-global construction theorem below takes explicit hypotheses.
+[explicit construction guide](EXPLICIT.md) tracks the
+[current assembly theorem](Round/Assembly.lean), including its four hypotheses,
+and the bit-level printer. The general reduction below is also available separately.
 Section and lemma numbers refer to the manuscript. The formalization plan,
 manuscript and numerical search scripts are maintained separately.
 
-The 50 Lean files in this development come from the project
+The original 50 Lean files came from the project
 `explicit-majority-formulas` at commit
 `51d729b070362bd6ba4802895d814496925a6714`.
 See [the module index](../ExplicitMajority.lean) and
@@ -34,8 +36,10 @@ See [the module index](../ExplicitMajority.lean) and
 This is the manuscript's proof of Theorem 1 (§5.7). The one-round lemma (Lemma 10), the
 initialization (Lemma 11) and the readout enter as explicit hypotheses, `Construction.Sound`
 and `Construction.CostBound`. The parameters satisfy `B ≥ 2`, `d ≥ 1` and `P₀ ≥ 1`;
-`t_* = rounds n` is the least `t` with `n ≤ P₀ B^t`, and `C₀ = P₀ B^{t_*}`. The lemmas
-themselves are not formalized yet.
+`t_* = rounds n` is the least `t` with `n ≤ P₀ B^t`, and `C₀ = P₀ B^{t_*}`. The more specialized
+[assembly](Round/Assembly.lean) uses the proved [initialization](Init/Wiring.lean)
+and [reader](Global/ReaderCost.lean) under a common spectral hypothesis.
+The one-round lemma is still open.
 
 | Result | Lean | File |
 |---|---|---|
@@ -50,8 +54,8 @@ themselves are not formalized yet.
 ## Local ranks, Lemmas 3–4 (the plan's work package "Local ranks and their costs", first half)
 
 These are the manuscript's §3.2 "Formulas for ranks near the ends", Lemmas 3 and 4. `γ` is
-Valiant's exponent `2 + log 2 / log (√5 − 1) = 5.2705…`, written as a notation because
-`noncomputable` is banned. All constants are absolute: each bound has the form `∃ C > 0, ∀ …`.
+Valiant's exponent `2 + log 2 / log (√5 − 1) = 5.2705…`, with absolute constants
+in bounds of the form `∃ C > 0, ∀ …`.
 
 | Result | Lean | File |
 |---|---|---|
@@ -62,8 +66,10 @@ Valiant's exponent `2 + log 2 / log (√5 − 1) = 5.2705…`, written as a nota
 | The deterministic search: enumerates formulas by size and returns one computing the given function, with at most as many leaves as any formula computing it | `eval_smallestFormula`, `leaves_smallestFormula_le` | `Ranks/Search.lean` |
 | The gates as computable formulas: a threshold with `O(Q^γ)` leaves, and for input costs `c` of total `S` (choosing cyclic relabelings) a threshold costing `O(S h^(γ−1) log²(2Q))` and `O(S Q^(γ−1))`, and a signed rank costing `O(S K^(γ−1) log²(2Q))` | `eval_thresholdGate`, `leaves_thresholdGate_le`, `eval_edgeRankFor`, `charge_edgeRankFor_le`, `charge_edgeRankFor_le_pow`, `eval_signedRankFor`, `charge_signedRankFor_le` | `Ranks/Gates.lean` |
 
-The running time of the search, `exp(Q^O(1))` in the manuscript, is not formalized; the plan's
-printer bound covers it.
+[SearchCount](Ranks/SearchCount.lean) counts candidates, including failed budgets.
+[SearchGates](Ranks/SearchGates.lean) bounds the resulting truth-table work by
+`n^ε` eventually for each `ε > 0` and every local arity bounded by a fixed power
+of `B`. Machine costs for enumeration and storage remain open.
 
 ## Local ranks, Lemma 5: cap trees (the work package's second half)
 
@@ -129,8 +135,10 @@ The same wiring gives the error bound and the cost bound.
 
 Not covered here:
 - the layout factor `M₀/P` (lists per position), which turns positions per block into lists;
-- the bound `Σ_b |x_b|² ≲ E D^{c+η}`, which §8.2 obtains from Lemma 6 (formalized below) directly, given a bound on the block mean (`Σ y² = Σ (y − ȳ)² + J ȳ`); this step is not formalized;
-- the numerical values of `β_q` and `ω_q`, which enter only through the pressure hypotheses.
+- the bound `Σ_b |x_b|² ≲ E D^{c+η}`, which §8.2 obtains from Lemma 6 (formalized below) directly, given a bound on the block mean (`Σ y² = Σ (y − ȳ)² + J ȳ`); this step remains open.
+
+[ReturnCost](Schedule/ReturnCost.lean) now discharges the numerical pressure
+hypotheses for all three digit sizes using the actual weights and costs.
 
 ## Permuting rows, Lemma 6: the row mixer (the plan's work package)
 
@@ -141,6 +149,8 @@ column `j` to right column `σ c j`, whose bipartite adjacency map has norm at m
 of sum zero (`Spectral σ`, in squared form). Cubic bipartite Ramanujan multigraphs have this
 property (Marcus–Spielman–Srivastava; Cohen constructs them in polynomial time). Their construction
 is a separate work package, and so is the running time. For `w ≤ 1` every `σ` qualifies.
+[Certificate](Mixer/Certificate.lean) gives an exact rational decision procedure
+for `Spectral σ` at any supplied width.
 
 Row `i` of a band whose rows are written with `s` binary digits is permuted by the walk that starts
 on the left after the virtual color `0` and, for each digit `e` from the most significant, takes
@@ -169,7 +179,8 @@ Departures from the manuscript's proof:
 
 Not covered here:
 - constructing the graphs, and the running time;
-- Lemma 7 (the charged pool estimate) and the later uses of the mixer.
+- Lemma 7 (the charged pool estimate) for general layouts. The uses in
+  [initialization](Init/Budget.lean) and [final sampling](Global/Sampling.lean) are proved.
 
 ## Central and side routing, part 1: the exact operations (the plan's work package)
 
@@ -221,9 +232,8 @@ What the induction takes as hypotheses, and from where:
   and lanes is not modeled, and the quantitative corner bound (`rT^{O(m)}`, Lemma "Lane order") is a
   later part.
 - `Arrivals.mass`, `.comp`, `.signed`: the row permutations only move marks (`sum_mixCount`).
-- `Dominated`: derived from the exponents by `relations_of_exponents` under `Θ ≥ 8Λ^m` and
-  `D^c ≥ 16Λ^m`; that the manuscript's parameters meet these (`c log D ≫ m log T`, `Θ = T^{Cm²}`)
-  is not checked here.
+- [Layout](Schedule/Layout.lean) proves `Relations` and `Dominated` for the
+  computed integer columns, caps and cuts, using [the slack estimates](Global/Slack.lean).
 
 The loss: `Λ = loss κ ρ β y₁ v₁ g₀ = y₁ + v₁ + g₀ + 5ρK + 2` with `K = κ(ρ+2) + 2β + 1`, so the
 induction loses `Λ^{m+1}` in total. In the manuscript's setting every input is `T^{O(1)}`: `κ`
@@ -232,23 +242,22 @@ corner bound gives `r X T^{O(m)} ≤ 𝓔`), and `y₁, v₁, g₀` (Corollary "
 Then `Λ = T^{O(1)}` and the loss is `T^{O(m)}`, within the manuscript's `T^{O(m²)}`. These growth
 statements are not formalized here.
 
-Not covered here: the contracted passes (Lemma "Contracted passes": representatives, lane
-contraction and restoration, the corner bound across passes), the side levels' budgets and
-transfers (§6.2) and Corollary "Pooled counts", Lemma 7, initialization (§5.6), the space bounds
-(§7.6), the check that the manuscript's parameters satisfy the domination conditions, and running
-times.
+The remaining routing work includes the representatives and lane order of
+contracted passes, the corner bound across passes, the side transfers and
+pooled counts, and the space bounds for the actual gates. See the
+[current proof obligations](EXPLICIT.md#what-remains).
 
 ## Definitions to check
 
-The results above, and the final theorem when it comes, mean what these definitions say:
+The following definitions specify the results above.
 
 - `Formula α`: variables, Boolean constants, binary AND, binary OR (no negation).
 - `Formula.eval`, and `Formula.leaves` (variable occurrences; constants cost nothing).
 - `weight x`: the number of true inputs of `x : Fin n → Bool`.
 - `Builder`, `Correct`, `LeafExponent`: the interface of the plan's final theorem
   `∃ build, Correct build ∧ LeafExponent build α ∧ PolyPrinter build`. `build n j` must compute
-  the threshold `j + 1`, so the thresholds `1, …, n` are covered. `α` and `PolyPrinter` are not
-  defined yet.
+  the threshold `j + 1`, so the thresholds `1, …, n` are covered. See
+  [`alpha`](Global/Exponent.lean) and [`PolyPrinter`](Printer/Encoding.lean).
 - For the conditional theorem: `Global.Construction` and `Global.Construction.build`;
   `Global.Construction.Sound` and `Global.Construction.CostBound`, the hypotheses;
   `Global.signedDiff`; `Global.IsDensityReader`, Lemma 8's interface; and

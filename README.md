@@ -29,9 +29,15 @@ Here $\gamma=2+\log 2/\log(\sqrt{5}-1)\approx 5.27056$ is Valiant’s exponent.
 - [**Threshold upper bounds**](ExplicitMajority/Ranks/EdgeRank.lean).
   `ExplicitMajority.exists_threshold_le_pow` proves the size bound for
   every threshold. The [gate construction](ExplicitMajority/Ranks/Gates.lean)
-  uses exhaustive search. The [upper-bound guide](ExplicitMajority/README.md)
-  also describes the partial formalization of a polynomial-time construction
-  and lists the hypotheses of its [global theorem](ExplicitMajority/Global/Construction.lean).
+  uses exhaustive search. See the [upper-bound guide](ExplicitMajority/README.md).
+- [**Polynomial-time construction**](ExplicitMajority/EXPLICIT.md) (conditional).
+  Lean verifies a two-sort initialization given suitable matchings, the integer
+  schedule, the density reader under the same graph hypothesis, and a machine
+  that prints the formula from its shared circuit. The
+  [assembly theorem](ExplicitMajority/Round/Assembly.lean) still requires a
+  graph family, a complete round with its proofs, and a polynomial-time
+  generator for the circuit. The target leaf exponent lies strictly between
+  `12.604366847215935` and `12.604366847215936`.
 
 ## Build
 

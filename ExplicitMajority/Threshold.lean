@@ -11,7 +11,8 @@ requested, and `n = 0` requests nothing. `Correct build` says every printed form
 threshold on every input. `LeafExponent build a` says that for every `ε > 0`, all printed
 formulas on `n ≥ N(ε)` inputs have at most `n ^ (a + ε)` variable leaves. These are the
 interfaces of the plan's final theorem `∃ build, Correct build ∧ LeafExponent build α ∧
-PolyPrinter build`; `PolyPrinter` and `α` come in later milestones.
+PolyPrinter build`. See `Printer/Encoding.lean` for `PolyPrinter` and `Global/Exponent.lean` for
+`alpha`. The conditional assembly theorem is in `Printer/Generator.lean`.
 
 `atLeast n k` is the recursion `T(n+1, k+1) = (xₙ ∧ T(n, k)) ∨ T(n, k+1)` on the last input. It is
 exact and has fewer than `2 ^ n` leaves, so `naiveBuilder` is a correct builder of exponential

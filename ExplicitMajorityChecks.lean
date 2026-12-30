@@ -1319,3 +1319,1152 @@ info: 'ExplicitMajority.Routing.schedule_exponents_gen' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms ExplicitMajority.Routing.schedule_exponents_gen
+
+/--
+info: 'ExplicitMajority.Printer.readQuery_encodeQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.readQuery_encodeQuery
+
+/--
+info: 'ExplicitMajority.Printer.readTree_encodeTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.readTree_encodeTree
+
+/--
+info: 'ExplicitMajority.Printer.decodeTree_encodeTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.decodeTree_encodeTree
+
+/--
+info: 'ExplicitMajority.Printer.length_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.length_output
+
+/--
+info: 'ExplicitMajority.Printer.output_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.output_correct
+
+/--
+info: 'ExplicitMajority.Printer.Program.seq_computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Program.seq_computes
+
+/--
+info: 'ExplicitMajority.Printer.Program.polyPrinter_of_computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Program.polyPrinter_of_computes
+
+/--
+info: 'ExplicitMajority.Printer.Unfold.call' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Unfold.call
+
+/--
+info: 'ExplicitMajority.Printer.Unfold.Visit.computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Unfold.Visit.computes
+
+/--
+info: 'ExplicitMajority.Printer.Circuit.length_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Circuit.length_compile
+
+/--
+info: 'ExplicitMajority.Printer.Circuit.computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Circuit.computes
+
+/--
+info: 'ExplicitMajority.Printer.Program.Computes.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Program.Computes.length_le
+
+/--
+info: 'ExplicitMajority.Printer.polynomial_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.polynomial_nodes
+
+/--
+info: 'ExplicitMajority.Printer.PolyCircuit.polyPrinter' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.PolyCircuit.polyPrinter
+
+/--
+info: 'ExplicitMajority.gamma_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.gamma_bounds
+
+/--
+info: 'ExplicitMajority.v_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.v_bounds
+
+/--
+info: 'ExplicitMajority.alpha_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.alpha_bounds
+
+/--
+info: 'ExplicitMajority.leaves_le_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.leaves_le_decimal
+
+/--
+info: 'ExplicitMajority.Global.Scale.B_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.B_atTop
+
+/--
+info: 'ExplicitMajority.Global.Scale.m_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.m_atTop
+
+/--
+info: 'ExplicitMajority.Global.Scale.search_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.search_subpolynomial
+
+/--
+info: 'ExplicitMajority.Global.Scale.logD_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.logD_ratio
+
+/--
+info: 'ExplicitMajority.Global.Scale.mc_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.mc_tendsto
+
+/--
+info: 'ExplicitMajority.Global.Scale.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.loss_le
+
+/--
+info: 'ExplicitMajority.Global.Scale.loss_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.loss_subpower
+
+/--
+info: 'ExplicitMajority.Global.Scale.routing_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scale.routing_slack
+
+/--
+info: 'ExplicitMajority.Global.Params.pow_rounds_le' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Params.pow_rounds_le
+
+/--
+info: 'ExplicitMajority.Global.Construction.leaves_of_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.leaves_of_charges
+
+/--
+info: 'ExplicitMajority.Global.Family.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Family.correct
+
+/--
+info: 'ExplicitMajority.Global.Family.leafExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Family.leafExponent
+
+/--
+info: 'ExplicitMajority.Global.Family.explicit_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Family.explicit_of_local
+
+/--
+info: 'ExplicitMajority.Global.Reader.gate_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.gate_quadratic
+
+/--
+info: 'ExplicitMajority.Global.Reader.sample_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.sample_variance
+
+/--
+info: 'ExplicitMajority.Global.Reader.layer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.layer_correct
+
+/--
+info: 'ExplicitMajority.Global.Reader.Params.leaves_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.Params.leaves_raw
+
+/--
+info: 'ExplicitMajority.Global.Reader.Params.isDensityReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.Params.isDensityReader
+
+/--
+info: 'ExplicitMajority.Global.Reader.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.degrees
+
+/--
+info: 'ExplicitMajority.Global.Reader.gate_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.gate_costs
+
+/--
+info: 'ExplicitMajority.Global.Reader.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.reader
+
+/--
+info: 'ExplicitMajority.Global.Params.population_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Params.population_le
+
+/--
+info: 'ExplicitMajority.Global.Reader.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Reader.price_le
+
+/--
+info: 'ExplicitMajority.Global.Construction.end_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.end_charge
+
+/--
+info: 'ExplicitMajority.Global.Scheme.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.sound
+
+/--
+info: 'ExplicitMajority.Global.Scheme.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.correct
+
+/--
+info: 'ExplicitMajority.Global.Scheme.localBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.localBounds
+
+/--
+info: 'ExplicitMajority.Global.Scheme.leafExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.leafExponent
+
+/--
+info: 'ExplicitMajority.Global.Scheme.explicit_of_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.explicit_of_scheme
+
+/--
+info: 'ExplicitMajority.Printer.Key.add_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Key.add_spec
+
+/--
+info: 'ExplicitMajority.Printer.Key.bank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Key.bank_spec
+
+/--
+info: 'ExplicitMajority.Printer.Network.counts_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Network.counts_eq
+
+/--
+info: 'ExplicitMajority.Printer.Plan.circuit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Plan.circuit_spec
+
+/--
+info: 'ExplicitMajority.Global.Construction.stage_prepare' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.stage_prepare
+
+/--
+info: 'ExplicitMajority.Global.Construction.unroll_plan' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.unroll_plan
+
+/--
+info: 'ExplicitMajority.Global.Construction.circuit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.circuit_spec
+
+/--
+info: 'ExplicitMajority.Global.Scheme.circuit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.circuit_spec
+
+/--
+info: 'ExplicitMajority.Global.Scheme.code_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.code_length
+
+/--
+info: 'ExplicitMajority.Global.Scheme.print_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.print_steps
+
+/--
+info: 'ExplicitMajority.Global.Scheme.explicit_of_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.explicit_of_generator
+
+/--
+info: 'ExplicitMajority.Printer.query_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.query_injective
+
+/--
+info: 'ExplicitMajority.Printer.Program.Covers.of_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Program.Covers.of_cutoff
+
+/--
+info: 'ExplicitMajority.Global.Scheme.generationTime_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.generationTime_of_eventually
+
+/--
+info: 'ExplicitMajority.Schedule.Line.value_le_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Line.value_le_upper
+
+/--
+info: 'ExplicitMajority.Schedule.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.counts
+
+/--
+info: 'ExplicitMajority.Schedule.prefix_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.prefix_checked
+
+/--
+info: 'ExplicitMajority.Schedule.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.prefix_bound
+
+/--
+info: 'ExplicitMajority.Schedule.geometry_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.geometry_checked
+
+/--
+info: 'ExplicitMajority.Schedule.geometry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.geometry_bound
+
+/--
+info: 'ExplicitMajority.Schedule.first_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.first_arrival
+
+/--
+info: 'ExplicitMajority.Schedule.next_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.next_arrival
+
+/--
+info: 'ExplicitMajority.Schedule.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.parameters
+
+/--
+info: 'ExplicitMajority.Schedule.u_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.u_scaled
+
+/--
+info: 'ExplicitMajority.Schedule.full_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.full_tail
+
+/--
+info: 'ExplicitMajority.Schedule.arrival_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.arrival_tail
+
+/--
+info: 'ExplicitMajority.Schedule.tail_amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.tail_amplified
+
+/--
+info: 'ExplicitMajority.Schedule.tail_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.tail_slopes
+
+/--
+info: 'ExplicitMajority.Schedule.U_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.U_step
+
+/--
+info: 'ExplicitMajority.Schedule.U_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.U_last
+
+/--
+info: 'ExplicitMajority.Schedule.U_penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.U_penultimate
+
+/--
+info: 'ExplicitMajority.Schedule.finite_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.finite_schedule
+
+/--
+info: 'ExplicitMajority.Schedule.routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.routing
+
+/--
+info: 'ExplicitMajority.Schedule.gain_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.gain_close
+
+/--
+info: 'ExplicitMajority.Schedule.arrival_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.arrival_close
+
+/--
+info: 'ExplicitMajority.Schedule.full_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.full_close
+
+/--
+info: 'ExplicitMajority.Schedule.BinaryLog.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.BinaryLog.bounds
+
+/--
+info: 'ExplicitMajority.Schedule.BinaryLog.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.BinaryLog.scaled
+
+/--
+info: 'ExplicitMajority.Schedule.Pressure.test_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Pressure.test_sound
+
+/--
+info: 'ExplicitMajority.Schedule.Pressure.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Pressure.check_sound
+
+/--
+info: 'ExplicitMajority.Schedule.Pressure.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Pressure.two
+
+/--
+info: 'ExplicitMajority.Schedule.Pressure.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Pressure.four
+
+/--
+info: 'ExplicitMajority.Schedule.Pressure.sixtyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Pressure.sixtyFour
+
+/--
+info: 'ExplicitMajority.Schedule.kappa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.kappa_bound
+
+/--
+info: 'ExplicitMajority.Schedule.return_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.return_prices
+
+/--
+info: 'ExplicitMajority.Search.length_bySize' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.length_bySize
+
+/--
+info: 'ExplicitMajority.Search.size_candidate' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.size_candidate
+
+/--
+info: 'ExplicitMajority.Search.candidate_count' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.candidate_count
+
+/--
+info: 'ExplicitMajority.Search.volume_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.volume_le
+
+/--
+info: 'ExplicitMajority.Search.volume_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.volume_subpolynomial
+
+/--
+info: 'ExplicitMajority.Search.stop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.stop_exact
+
+/--
+info: 'ExplicitMajority.Search.stop_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.stop_gap
+
+/--
+info: 'ExplicitMajority.Search.signed_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.signed_envelope
+
+/--
+info: 'ExplicitMajority.Search.threshold_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.threshold_volume
+
+/--
+info: 'ExplicitMajority.Search.signed_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.signed_volume
+
+/--
+info: 'ExplicitMajority.Search.gap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Search.gap_volume
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.val_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.val_powers
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.positiveSide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.positiveSide_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.sign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.sign_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.ratSign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.ratSign_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.slow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.slow_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.test_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.Affine.down_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.Affine.down_eq
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.bits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.bits_eq
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.dyadic_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.dyadic_ge
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.dyadic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.dyadic_le
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.width_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.width_eval
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.split_iff
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.copies_bound
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.copies_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.copies_le
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.lanes_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.lanes_mul
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.lanes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.lanes_bound
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.cuts
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.layout_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.layout_scales
+
+/--
+info: 'ExplicitMajority.Schedule.Exact.layout_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.Exact.layout_routing
+
+/--
+info: 'ExplicitMajority.Side.u_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.u_bounds
+
+/--
+info: 'ExplicitMajority.Side.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.sizes
+
+/--
+info: 'ExplicitMajority.Side.A_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.A_le
+
+/--
+info: 'ExplicitMajority.Side.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.indices
+
+/--
+info: 'ExplicitMajority.Side.extra_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.extra_bounds
+
+/--
+info: 'ExplicitMajority.Side.K_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.K_exact
+
+/--
+info: 'ExplicitMajority.Side.width_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.width_period
+
+/--
+info: 'ExplicitMajority.Side.width_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.width_final
+
+/--
+info: 'ExplicitMajority.Side.width_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.width_retained
+
+/--
+info: 'ExplicitMajority.Side.kept_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.kept_bound
+
+/--
+info: 'ExplicitMajority.Side.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.omitted
+
+/--
+info: 'ExplicitMajority.Side.width_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.width_power
+
+/--
+info: 'ExplicitMajority.Side.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.polynomial
+
+/--
+info: 'ExplicitMajority.Side.Design.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.Design.retained
+
+/--
+info: 'ExplicitMajority.Side.Design.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.Design.costs
+
+/--
+info: 'ExplicitMajority.Side.Design.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.Design.valid
+
+/--
+info: 'ExplicitMajority.Side.Design.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.Design.explicit
+
+/--
+info: 'ExplicitMajority.Mixer.Elimination.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Mixer.Elimination.check_iff
+
+/--
+info: 'ExplicitMajority.Mixer.gram_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Mixer.gram_form
+
+/--
+info: 'ExplicitMajority.Mixer.certify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Mixer.certify_sound
+
+/--
+info: 'ExplicitMajority.Mixer.certify_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Mixer.certify_complete
+
+/--
+info: 'ExplicitMajority.Mixer.certify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Mixer.certify_iff
+
+/--
+info: 'ExplicitMajority.Init.mixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.mixed_weight
+
+/--
+info: 'ExplicitMajority.Init.arrive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.arrive_sum
+
+/--
+info: 'ExplicitMajority.Init.eval_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.eval_sort
+
+/--
+info: 'ExplicitMajority.Init.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.low
+
+/--
+info: 'ExplicitMajority.Init.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.high
+
+/--
+info: 'ExplicitMajority.Init.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.signed
+
+/--
+info: 'ExplicitMajority.Init.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.room
+
+/--
+info: 'ExplicitMajority.Init.low_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.low_le_half
+
+/--
+info: 'ExplicitMajority.Init.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.sound
+
+/--
+info: 'ExplicitMajority.Init.leaf_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.leaf_cost
+
+/--
+info: 'ExplicitMajority.Init.initialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Init.initialization
+
+/--
+info: 'ExplicitMajority.Round.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.size_eq
+
+/--
+info: 'ExplicitMajority.Round.keep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.keep_le
+
+/--
+info: 'ExplicitMajority.Round.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.balanced
+
+/--
+info: 'ExplicitMajority.Round.beyond_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.beyond_sum
+
+/--
+info: 'ExplicitMajority.Round.tail_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.tail_low
+
+/--
+info: 'ExplicitMajority.Round.tail_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.tail_high
+
+/--
+info: 'ExplicitMajority.Round.Step.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Step.valid
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.kept_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.kept_prefix
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.spectral
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.valid
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.prices
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.explicit
+
+/--
+info: 'ExplicitMajority.Schedule.strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.strict_margin
+
+/--
+info: 'ExplicitMajority.Schedule.margin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.margin_bound
+
+/--
+info: 'ExplicitMajority.Schedule.beta_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.beta_slope
+
+/--
+info: 'ExplicitMajority.Schedule.ordinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.ordinal_bound
+
+/--
+info: 'ExplicitMajority.Schedule.full_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.full_nonpos
+
+/--
+info: 'ExplicitMajority.Schedule.pass_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Schedule.pass_ceiling
+
+/--
+info: 'ExplicitMajority.Printer.Key.insert_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Key.insert_cost
+
+/--
+info: 'ExplicitMajority.Printer.Key.add_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Key.add_cost
+
+/--
+info: 'ExplicitMajority.Printer.Key.bank_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Key.bank_cost
+
+/--
+info: 'ExplicitMajority.Printer.Network.allocate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Network.allocate_cost
+
+/--
+info: 'ExplicitMajority.Printer.Plan.circuit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Printer.Plan.circuit_cost
+
+/--
+info: 'ExplicitMajority.Global.Construction.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.mass_eq
+
+/--
+info: 'ExplicitMajority.Global.Construction.circuit_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.circuit_length
+
+/--
+info: 'ExplicitMajority.Global.Construction.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Construction.space
+
+/--
+info: 'ExplicitMajority.Global.Scheme.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Global.Scheme.storage
+
+/--
+info: 'ExplicitMajority.Round.Algorithm.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Round.Algorithm.storage
+
+/-!
+## Executable examples
+
+The two spectral examples are checked in the kernel. The regression tests
+exercise the stack machine on a shared child, the empty table and small copy
+constructions. These tests are independent of the proof declarations above.
+-/
+namespace ExplicitMajority.Tests
+
+open Printer Printer.Unfold Global
+
+private def run : ℕ → Cfg → Option Cfg
+  | 0, s => if s.l.isNone then some s else none
+  | k+1, s => match Turing.TM2.step code s with
+    | none => some s
+    | some u => run k u
+
+private def printed {n : ℕ} (c : Circuit n) (expected : List Bool) : Bool :=
+  let w := c.compile
+  let fuel := 24*(w.length+1)*(c.tree 0).size + w.length+2
+  match run fuel (machine.start .tape w) with
+  | none => false
+  | some s => s.l.isNone && s.var.isNone && s.stk .tape == [] && s.stk .trail == [] &&
+      s.stk .counter == [] && s.stk .result == expected
+
+private def repeated : Circuit 2 :=
+  [.gate true 0 0, .gate false 0 1, .input 0, .input 1]
+
+private def expected : Formula (Fin 2) := .or (.and (.var 0) (.var 1)) (.and (.var 0) (.var 1))
+
+private def checkCopy (n p : ℕ) (hp : 1 ≤ p) : Bool :=
+  let K := copyConstruction ⟨2, 1, p, by decide, le_rfl, hp⟩
+  (List.finRange n).all fun j =>
+    printed (K.circuit n j) (output K.build ⟨n,j⟩)
+
+private def cyclic (w : ℕ) [NeZero w] : Reader.Graph w :=
+  fun i => Equiv.addRight (Fin.ofNat w i.val)
+
+example : Mixer.Spectral (cyclic 4) := Mixer.certify_sound _ (by decide +kernel)
+example : ¬Mixer.Spectral (fun _ => Equiv.refl (Fin 2)) := by
+  rw [← Mixer.certify_iff]
+  decide +kernel
+
+#guard printed repeated (encodeTree expected)
+#guard printed (n := 0) [] (encodeTree (n := 0) (.const false))
+#guard checkCopy 1 1 (by decide)
+#guard checkCopy 2 1 (by decide)
+#guard checkCopy 3 3 (by decide)
+
+end ExplicitMajority.Tests
