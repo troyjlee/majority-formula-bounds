@@ -232,9 +232,11 @@ What the induction takes as hypotheses, and from where:
   the different centering allowances. [Central.arrivals](Central/Arrivals.lean)
   supplies the pass-two bounds from the spectral graph, and
   [Central.third_fits](Central/ThirdCharge.lean) handles pass three.
+  [Central.extend_four](Central/FourthFit.lean) supplies the mixed
+  prefixes for both comparisons at pass four.
   The [remaining band descriptions](Central/Certificate.lean) must
   supply ordinary and paired intervals, their charges, discrepancies
-  and lane distances from pass four onward.
+  and lane distances from pass five onward.
 - [Layout](Schedule/Layout.lean) proves `Relations` and `Dominated` for the
   computed integer columns, caps and cuts, using [the slack estimates](Global/Slack.lean).
 
@@ -273,7 +275,8 @@ cuts. All formulas are independent of the assignment.
 | Formula evaluation at every pass agrees with the computed counts | `Central.network_read`, `Central.pooled_network` | [Network](Central/Network.lean) |
 | Excess positions and marks for a list, and signed conservation through the final pass | `Central.overflow_length`, `Central.overflow_count`, `Central.finish_signed` | [Excess](Central/Excess.lean), [Finish](Central/Finish.lean) |
 | Cyclic deal, lane distances and first rejoining pass | `Central.second`, `Central.second_close`, `Central.third_main`, `Central.third_fits` | [Second](Central/Second.lean), [Distance](Central/Distance.lean), [Third](Central/Third.lean), [ThirdCharge](Central/ThirdCharge.lean) |
-| Permanent-mark bound for the formula outputs given descriptions from pass four, and the initial signed identity | `Central.verified`, `Central.initial_signed` | [Verified](Central/Verified.lean) |
+| Companion separation and the ordinary sources at pass four | `Central.waiting_main_only`, `Central.nonexpansion`, `Central.third_close`, `Central.extend_four` | [Separation](Central/Separation.lean), [Nonexpansion](Central/Nonexpansion.lean), [RejoinDistance](Central/RejoinDistance.lean), [FourthFit](Central/FourthFit.lean) |
+| Permanent-mark bound for the formula outputs given descriptions from pass five, and the initial signed identity | `Central.before_contraction`, `Central.initial_bound`, `Central.initial_signed` | [BeforeContraction](Central/BeforeContraction.lean), [Verified](Central/Verified.lean) |
 | Prices for routed ranks and cap-tree excess gates | `Central.delivery_bound`, `Central.overflow_bound` | [RankPrice](Central/RankPrice.lean), [ExcessPrice](Central/ExcessPrice.lean) |
 | Signed equation after copying and interleaving lists that fit and preserve each sign's count | `Central.round_signed`, `Central.pack_cost` | [Pack](Central/Pack.lean) |
 
@@ -327,7 +330,7 @@ The following definitions specify the results above.
   `Passes.Relations` and `Passes.Dominated`; `lossK` and `loss`; `familyDev` and `bandDev`;
   `ExpRelations`, `ExpDominated` and `ScalesOf`.
 - For the central network, see `Central.Routes`, `run`, `trace`,
-  `network`, `finish`, `early`, `builder`, `Bands.Valid`, `Fits`,
+  `network`, `finish`, `throughFour`, `buildFour`, `Bands.Valid`, `Fits`,
   `Description`, `Room` and `pack` in the [central guide](Central/README.md).
 - For the finite digit operations: `wt` and `IsRankFam`; `splitRange`, `splitSum`, `splitFin`
   and `symFam`; `cell`, `colHeight`, `diagram`, `nonincLists`, `cellVal`, `diagramCheck`,

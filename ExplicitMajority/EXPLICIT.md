@@ -23,7 +23,7 @@ with the following properties. Each row is a premise of `explicit`.
 | Hypothesis | Remaining work |
 | --- | --- |
 | `Y.Graphs` | Produce three matching permutations for every positive width and prove that the [spectral test](Mixer/Certificate.lean) accepts them. The checker decides a proposed graph. The family still has to be constructed. |
-| `Y.Sound` | Choose the remaining routes and prove [band descriptions](Central/Certificate.lean) from pass four, including lane order and the representative estimates at contractions. Construct the ordered return and transfer lists with their product and type bounds. Prove the lists fit, preserve each sign's total and maintain the next layout's invariant in [Step.Preserves](Round/Step.lean). |
+| `Y.Sound` | Choose the remaining routes and prove [band descriptions](Central/Certificate.lean) from pass five, including lane order and the representative estimates at contractions. Construct the ordered return and transfer lists with their product and type bounds. Prove the lists fit, preserve each sign's total and maintain the next layout's invariant in [Step.Preserves](Round/Step.lean). |
 | `Y.Prices` | Implement the private and shared cap trees for the priced layout. Combine the opening and side estimates with the local prices for paired bands, excesses and copying. Check all source multiplicities, return costs and finite-width losses against the schedule. |
 | `Y.design.Generates` | Give one finite binary stack program producing the [compiled shared circuit](Printer/Generator.lean) from each sufficiently large query in polynomial time. This includes computing graphs, local searches, rotations, arithmetic on counts and labels, and building the circuit table. |
 
@@ -107,14 +107,18 @@ counts of the two-step recurrence. For arbitrary fixed routes,
 difference from permanent outputs and omitted side slots. This part
 uses no spectral hypothesis.
 
-[`Central.verified`](Central/Verified.lean) also bounds the total
-permanent marks by `T^(2(j+13)m²) E` under the input, graph and band
-hypotheses. The first three passes have explicit destinations. Lean
-verifies both variance estimates at pass two and the combination of
-the two paired intervals and the delayed prefix at pass three. From
-pass four onward the proof requires descriptions of the bands, their
-endpoint charges, representative errors and lane distances. The first
-contracted receiver is pass five.
+[`Central.before_contraction`](Central/BeforeContraction.lean) bounds
+total permanent marks by `T^(2(j+13)m²) E` under the input, graph and band
+hypotheses. The first four passes have explicit destinations. Lean
+verifies the cyclic deal into pass two and the two paired intervals
+plus delayed prefix at pass three. [`Central.waiting_main_only`](Central/Separation.lean)
+proves that all waiting strips lie above the companion's surviving
+ranks at sufficiently large scales. At pass four the two main sources
+and the companion source are ordinary prefixes.
+
+The first missing receiver is pass five. It contracts the lanes.
+From that pass onward the proof requires descriptions of the bands,
+their endpoint charges, representative errors and lane distances.
 
 [`Central.round_signed`](Central/Pack.lean) proves the signed equation
 after copying and padding when the reorganized lists have room and

@@ -33,9 +33,9 @@ Here $\gamma=2+\log 2/\log(\sqrt{5}-1)\approx 5.27056$ is Valiant’s exponent.
 - [**Polynomial-time construction**](ExplicitMajority/EXPLICIT.md) (conditional).
   Lean verifies signed conservation for the
   [central formula network](ExplicitMajority/Central/README.md).
-  Given suitable matchings, it verifies initialization, the first three
+  Given suitable matchings, it verifies initialization, the first four
   central passes, side transfer estimates and the density reader.
-  The permanent-mark estimate requires band descriptions from pass four
+  The permanent-mark estimate requires band descriptions from pass five
   onward. Lean also verifies the integer schedule and a machine that
   prints the formula from its shared circuit. The
   [assembly theorem](ExplicitMajority/Round/Assembly.lean) still requires a

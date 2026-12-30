@@ -97,7 +97,7 @@ is uniform over levels, including the distant ones.
 
 The [central network](../Central/README.md) computes the later pass
 tables and proves the exact arrival identities for every route. The
-variance estimates need band descriptions from pass four onward.
+variance estimates need band descriptions from pass five onward.
 The full round must select and transpose the permanent lists, bound
 their means and multiplicities, and verify the product target. The
 assembly must also enumerate the side slices and their types, check

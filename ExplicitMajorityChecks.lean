@@ -3922,6 +3922,248 @@ info: 'ExplicitMajority.Central.initial_signed' depends on axioms: [propext, Cla
 #guard_msgs in
 #print axioms ExplicitMajority.Central.initial_signed
 
+/-! ## Ordinary sources through pass four -/
+
+/--
+info: 'ExplicitMajority.Central.gap_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.gap_constant
+
+/--
+info: 'ExplicitMajority.Central.depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.depth_le
+
+/--
+info: 'ExplicitMajority.Central.before_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.before_contraction
+
+/--
+info: 'ExplicitMajority.Central.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.initial_bound
+
+/--
+info: 'ExplicitMajority.Central.return_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.return_le
+
+/--
+info: 'ExplicitMajority.Central.three_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.three_width
+
+/--
+info: 'ExplicitMajority.Central.fourth_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.fourth_main
+
+/--
+info: 'ExplicitMajority.Central.fourth_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.fourth_aux
+
+/--
+info: 'ExplicitMajority.Central.outgoing_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.outgoing_prefixes
+
+/--
+info: 'ExplicitMajority.Central.waiting_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.waiting_prefixes
+
+/--
+info: 'ExplicitMajority.Central.fourth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.fourth_gap
+
+/--
+info: 'ExplicitMajority.Central.aux_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.aux_le
+
+/--
+info: 'ExplicitMajority.Central.extend_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.extend_four
+
+/--
+info: 'ExplicitMajority.Central.distance_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.distance_add
+
+/--
+info: 'ExplicitMajority.Central.shuffle_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.shuffle_mono
+
+/--
+info: 'ExplicitMajority.Central.nonexpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.nonexpansion
+
+/--
+info: 'ExplicitMajority.Central.interval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.interval_eq
+
+/--
+info: 'ExplicitMajority.Central.interval_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.interval_distance
+
+/--
+info: 'ExplicitMajority.Central.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.above
+
+/--
+info: 'ExplicitMajority.Central.reset_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.reset_rows
+
+/--
+info: 'ExplicitMajority.Central.ordinary_pile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.ordinary_pile
+
+/--
+info: 'ExplicitMajority.Central.stripLen_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.stripLen_dist
+
+/--
+info: 'ExplicitMajority.Central.two_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.two_fit
+
+/--
+info: 'ExplicitMajority.Central.one_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.one_fit
+
+/--
+info: 'ExplicitMajority.Central.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.prefixes
+
+/--
+info: 'ExplicitMajority.Central.zero_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.zero_prefixes
+
+/--
+info: 'ExplicitMajority.Central.Prefixes.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.Prefixes.close
+
+/--
+info: 'ExplicitMajority.Central.Prefixes.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.Prefixes.spread
+
+/--
+info: 'ExplicitMajority.Central.two_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.two_valid
+
+/--
+info: 'ExplicitMajority.Central.two_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.two_mix
+
+/--
+info: 'ExplicitMajority.Central.two_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.two_charge
+
+/--
+info: 'ExplicitMajority.Central.end_dist' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.end_dist
+
+/--
+info: 'ExplicitMajority.Central.row_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.row_distance
+
+/--
+info: 'ExplicitMajority.Central.rejoin_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rejoin_distance
+
+/--
+info: 'ExplicitMajority.Central.third_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.third_close
+
+/--
+info: 'ExplicitMajority.Central.boost_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.boost_room
+
+/--
+info: 'ExplicitMajority.Central.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.separation
+
+/--
+info: 'ExplicitMajority.Central.cap_before_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cap_before_wait
+
+/--
+info: 'ExplicitMajority.Central.no_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.no_companion
+
+/--
+info: 'ExplicitMajority.Central.waiting_main_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.waiting_main_only
+
 /-!
 ## Executable examples
 
@@ -4080,5 +4322,28 @@ private def paddedPair (x : Bool) :=
 
 #guard paddedPair false == [[false,false],[false,false],[true,false]]
 #guard paddedPair true == [[true,true],[true,true],[true,false]]
+
+end ExplicitMajority.Tests
+
+namespace ExplicitMajority.Tests
+
+open Central
+
+private def alternatingRows (q : ℕ) : Equiv.Perm (Fin 2) :=
+  if q % 2 = 0 then Equiv.refl _ else Fin.revPerm
+
+-- The companion stops at rank three. Row numbering restarts at
+-- rank four, the first waiting rank.
+private def waitExample (h : Bool) :=
+  List.ofFn (pile (parallel 1 (fun q => alternatingRows (q-3))) 3 6 ![6,-4] ![-3,3] h)
+
+#guard waitExample false == [2,1]
+#guard waitExample true == [0,1]
+#guard waitExample false == List.ofFn (shuffle alternatingRows ![3,0])
+#guard waitExample true == List.ofFn (shuffle alternatingRows ![0,1])
+
+-- Two distinct prefix profiles can have identical mixed counts.
+#guard distance ![2,0] ![0,2] == 4
+#guard distance (shuffle alternatingRows ![2,0]) (shuffle alternatingRows ![0,2]) == 0
 
 end ExplicitMajority.Tests

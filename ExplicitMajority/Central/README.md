@@ -1,10 +1,11 @@
 # Central passes and permanent outputs
 
-[Central.verified](Verified.lean) is the combined statement. It applies
-to sorted, valid inputs on a positive number of baselines with the side
+[Central.before_contraction](BeforeContraction.lean) is the combined
+statement. It applies to sorted, valid inputs on a positive number
+of baselines with the side
 budget and drift hypotheses of the round. For sufficiently large scales,
 a spectral graph family and a [band description](Certificate.lean) from
-pass four onward imply
+pass five onward imply
 
 ```text
 low permanent marks + high permanent marks ≤ T^(2(j+13)m²) E
@@ -57,20 +58,38 @@ low marks at ranks four and five.
 
 ## Where the estimates enter
 
-[early](Third.lean) installs the edges into passes two and three.
+[throughFour](Fourth.lean) installs the edges into passes two through
+four. [buildFour](BeforeContraction.lean) uses them in the full network,
+whose later destinations remain parameters.
 [second](Second.lean) proves that each comparison at pass two has
 variance at most `T^10` times its arriving mass for `l ≥ 4096`.
 The two strips start separate residue cycles. The high sign reverses
 the residues. All lanes use the same walk on the quotient row.
 
-At pass three, [third_main](Third.lean) identifies the computed lists
-of marks with two immediate paired intervals and one delayed prefix
-per sign. [second_close](Distance.lean) bounds the sum of absolute
+At pass three, [third_main](Third.lean) identifies the counts
+from two immediate paired intervals and one delayed prefix per sign. [second_close](Distance.lean) bounds the sum of absolute
 differences between two lanes by `2r` for each clipped signed count.
 The immediate part has lane spread at most `8r` and the delayed part
 at most `r`. [third_fits](ThirdCharge.lean) uses the integer floors of
 the raw signed means and pays for the special intervals by the first
 moment at pass two. The companion is empty.
+
+At pass four the main comparison takes the initial strip from pass
+three and the waiting strip from pass two. The companion takes the
+rest of the forwarded ranks from pass three. [waiting_main_only](Separation.lean)
+proves a general separation result. At a split, the exponent of the
+next forward cut exceeds the companion cap exponent by exactly `16c`.
+For large scales this absorbs the full integer boost and the rounding
+loss. Without a split the companion is empty.
+
+[nonexpansion](Nonexpansion.lean) bounds the sum of absolute differences
+between two mixed prefix profiles by the corresponding distance between
+their inputs. For intervals it charges the two endpoints separately.
+[third_close](RejoinDistance.lean) obtains a bound of `34r` between any
+two lanes of the clipped main count at pass three. Including the delayed
+strip costs at most another `2r`. [extend_four](FourthFit.lean) verifies
+all the band hypotheses at pass four using this bound and exact
+[ordinary prefix descriptions](PrefixFit.lean).
 
 For each remaining pass, [Description](Certificate.lean) requests band
 data for both signs of the main comparison and, at even passes, both
@@ -104,6 +123,8 @@ from these conditions, with both coefficients bounded by `T^(j+12)`.
 [extend](Verified.lean) supplies pass three and [arrivals](Arrivals.lean)
 supplies pass two and all exact fields. [finish_bound](Bounds.lean)
 applies the signed induction to the permanent formulas.
+[initial_bound](BeforeContraction.lean) takes the inputs directly from
+the initialization invariant.
 
 ## Packing and costs
 
@@ -117,9 +138,9 @@ the emitted gates to the raw cap tree.
 
 ## Open work
 
-The next missing description is pass four. Pass five is the first
-contraction. The proof still needs destinations, corner order and
-representative estimates for the later passes. The common-cap network
+The next missing description is pass five, the first contraction.
+The proof still needs destinations, corner order and representative
+estimates for the later passes. The common-cap network
 gives the counts needed by the induction. The cost analysis also needs
 the manuscript's private and shared trees, the division into priced
 bands and a proof that the reorganized outputs have the same counts.
