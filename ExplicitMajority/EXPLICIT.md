@@ -23,8 +23,8 @@ with the following properties. Each row is a premise of `explicit`.
 | Hypothesis | Remaining work |
 | --- | --- |
 | `Y.Graphs` | Produce three matching permutations for every positive width and prove that the [spectral test](Mixer/Certificate.lean) accepts them. The checker decides a proposed graph. The family still has to be constructed. |
-| `Y.Sound` | Implement [`Step.gate` and `Step.order`](Round/Step.lean) and prove `Step.Preserves`. The proof must cover the contracted passes, lane order, side transfers, charging and restoration of the central lists, and the two signed counts after copying. |
-| `Y.Prices` | Bound the sum of the actual output charges of that step. This needs coverage of the output families by the schedule, all remaining finite-width and rounding errors, and bounds on the number of occurrences of each source. |
+| `Y.Sound` | Assemble [`Step.gate` and `Step.order`](Round/Step.lean) and prove `Step.Preserves`. Construct the later contracted passes with their lane order and arrival proofs. Enumerate the returned and transferred lists, establish the return product and type bounds, and prove that the copied, padded layout preserves the signed difference. |
+| `Y.Prices` | Combine the separate prices for side trees and the opening with costs for shared caps, later passes and returns. Verify coverage by the schedule, including the number of occurrences of each source and the remaining finite-width and rounding losses. |
 | `Y.design.Generates` | Give one finite binary stack program producing the [compiled shared circuit](Printer/Generator.lean) from each sufficiently large query in polynomial time. This includes computing graphs, local searches, rotations, arithmetic on counts and labels, and building the circuit table. |
 
 The first three hypotheses already give correctness and the leaf estimate by
@@ -68,6 +68,34 @@ give at most `r/4` omitted marks of each sign and `4(keep+r) ≤ B⁶r`.
 under the same spectral hypothesis. Its first gate has degree `B^20`.
 Subsequent gates have degree `BT⁴` and shrink the population by a factor
 of about `B` per layer. The construction chooses rotations by incoming cost.
+
+### Charged pools and the opening comparison
+
+[Pool proofs](Pool/README.md) cover the construction from sorted input
+lists through the first signed comparison. They also give the numerical
+bounds used to check the lists sent to the next round.
+
+- [`Pool.variance`](Pool/Estimate.lean) proves the charged pool lemma with
+  no additive error. A partial row is padded with correct constants
+  before applying the same permutation as on a full row. This needs at
+  most one reserved row per type.
+- [`Pool.start_spec`](Pool/Opening.lean) connects the actual formulas
+  to the first pass of the signed induction starting from `Init.Budget`.
+  For subsequent rounds [`Pool.opening_spec`](Pool/Opening.lean) takes
+  sorted source lists and a valid description of the marks and dimensions.
+  [`Pool.permanent`](Pool/Permanent.lean) needs the later arrival equations
+  and mixer bounds. The first-pass and schedule hypotheses are discharged.
+- [`Pool.destinations`](Pool/Destinations.lean) and
+  [`Pool.side_one`](Pool/SideOne.lean) bound the marks sent to each side
+  destination. [`Pool.next_level`](Pool/Aggregate.lean) checks the copied
+  budget and available space given a count of the incoming lists and
+  their sources. [`Pool.returned_center`](Pool/Return.lean) checks the
+  copied central charge given the return product bound.
+- [`Pool.side_cost_exponent`](Pool/Exponent.lean) and
+  [the two center bounds](Pool/CenterPrice.lean) give multipliers at most
+  `D^(preCopy + ε)` for each of the three forests, for every positive
+  `ε` and sufficiently large inputs. The shared merge above the private
+  caps and the remaining passes still need their cost proofs.
 
 ### Local analysis and the schedule
 
@@ -128,6 +156,7 @@ bits. A formula with `s` variable occurrences needs at most
 From the repository root, run `lake --wfail build ExplicitMajority ExplicitMajorityChecks`
 or `./check.sh --replay` for both packages and kernel replay.
 [The audit](../ExplicitMajorityChecks.lean) checks axiom dependencies and
-includes small graph examples and execution tests of the printer. The
-execution tests use the copy construction, which has exponential size.
-They exercise the machine independently of the open one-round theorem.
+includes executable tests for the spectral checker, partial and reversed
+rows, the lane permutations, and signed comparison gates. The printer tests
+use the exponential-size copy construction to exercise the stack machine
+independently of the one-round theorem.

@@ -2418,12 +2418,710 @@ info: 'ExplicitMajority.Round.Algorithm.storage' depends on axioms: [propext, Cl
 #guard_msgs in
 #print axioms ExplicitMajority.Round.Algorithm.storage
 
+/-! ## Charged pools, transfers and return blocks -/
+
+/--
+info: 'ExplicitMajority.Pool.Shape.make_spec' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.make_spec
+
+/--
+info: 'ExplicitMajority.Pool.Shape.dyadic' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.dyadic
+
+/--
+info: 'ExplicitMajority.Pool.Shape.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.height_le
+
+/--
+info: 'ExplicitMajority.Pool.Shape.factor' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.factor
+
+/--
+info: 'ExplicitMajority.Pool.Shape.prefix_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.prefix_at
+
+/--
+info: 'ExplicitMajority.Pool.Shape.shuffle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.shuffle_sum
+
+/--
+info: 'ExplicitMajority.Pool.Shape.count_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.count_eval
+
+/--
+info: 'ExplicitMajority.Pool.Shape.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.variance
+
+/--
+info: 'ExplicitMajority.Pool.Profile.charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Profile.charge_eq
+
+/--
+info: 'ExplicitMajority.Pool.marks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.marks_le
+
+/--
+info: 'ExplicitMajority.Pool.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.capacity
+
+/--
+info: 'ExplicitMajority.Pool.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fits
+
+/--
+info: 'ExplicitMajority.Pool.count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.count_sum
+
+/--
+info: 'ExplicitMajority.Pool.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.variance
+
+/--
+info: 'ExplicitMajority.Pool.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.tails
+
+/--
+info: 'ExplicitMajority.Pool.sum_lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.sum_lanes
+
+/--
+info: 'ExplicitMajority.Pool.fine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fine_eval
+
+/--
+info: 'ExplicitMajority.Pool.lane_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.lane_bounds
+
+/--
+info: 'ExplicitMajority.Pool.fine_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fine_variance
+
+/--
+info: 'ExplicitMajority.Pool.group_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.group_variance
+
+/--
+info: 'ExplicitMajority.Pool.split_width' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.split_width
+
+/--
+info: 'ExplicitMajority.Pool.split_max' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.split_max
+
+/--
+info: 'ExplicitMajority.Pool.near_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.near_factor
+
+/--
+info: 'ExplicitMajority.Pool.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.recover
+
+/--
+info: 'ExplicitMajority.Pool.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.intermediate
+
+/--
+info: 'ExplicitMajority.Pool.fine_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fine_all
+
+/--
+info: 'ExplicitMajority.Pool.Shape.lane_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.lane_eval
+
+/--
+info: 'ExplicitMajority.Pool.Shape.lane_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.lane_sum
+
+/--
+info: 'ExplicitMajority.Pool.fine_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fine_capacity
+
+/--
+info: 'ExplicitMajority.Pool.fine_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.fine_fits
+
+/--
+info: 'ExplicitMajority.Pool.J_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.J_le
+
+/--
+info: 'ExplicitMajority.Pool.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.omitted
+
+/--
+info: 'ExplicitMajority.Pool.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.drift
+
+/--
+info: 'ExplicitMajority.Pool.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.width_eq
+
+/--
+info: 'ExplicitMajority.Pool.width_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.width_mul
+
+/--
+info: 'ExplicitMajority.Pool.Inputs.part_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Inputs.part_sum
+
+/--
+info: 'ExplicitMajority.Pool.Inputs.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Inputs.mean
+
+/--
+info: 'ExplicitMajority.Pool.Inputs.side_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Inputs.side_variance
+
+/--
+info: 'ExplicitMajority.Pool.Inputs.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Inputs.pooled
+
+/--
+info: 'ExplicitMajority.Pool.firstPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.firstPass
+
+/--
+info: 'ExplicitMajority.Pool.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.loss_bound
+
+/--
+info: 'ExplicitMajority.Pool.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.permanent
+
+/--
+info: 'ExplicitMajority.Pool.copies_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.copies_sum
+
+/--
+info: 'ExplicitMajority.Pool.Shape.ordered_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Shape.ordered_copies
+
+/--
+info: 'ExplicitMajority.Pool.charge_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.charge_expand
+
+/--
+info: 'ExplicitMajority.Pool.marks_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.marks_expand
+
+/--
+info: 'ExplicitMajority.Pool.volume_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.volume_expand
+
+/--
+info: 'ExplicitMajority.Pool.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.reserve
+
+/--
+info: 'ExplicitMajority.Pool.return_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.return_reserve
+
+/--
+info: 'ExplicitMajority.Pool.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.restore
+
+/--
+info: 'ExplicitMajority.Pool.returned_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.returned_center
+
+/--
+info: 'ExplicitMajority.Pool.Layer.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Layer.column_count
+
+/--
+info: 'ExplicitMajority.Pool.Layer.column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Layer.column_cost
+
+/--
+info: 'ExplicitMajority.Pool.maxHeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.maxHeight_le
+
+/--
+info: 'ExplicitMajority.Pool.Wiring.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Wiring.column_count
+
+/--
+info: 'ExplicitMajority.Pool.Wiring.column_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Wiring.column_length
+
+/--
+info: 'ExplicitMajority.Pool.Wiring.column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Wiring.column_cost
+
+/--
+info: 'ExplicitMajority.Pool.gate_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.gate_eval
+
+/--
+info: 'ExplicitMajority.Pool.gate_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.gate_charge
+
+/--
+info: 'ExplicitMajority.Pool.start_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.start_cost
+
+/--
+info: 'ExplicitMajority.Pool.start_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.start_valid
+
+/--
+info: 'ExplicitMajority.Pool.opening_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.opening_spec
+
+/--
+info: 'ExplicitMajority.Pool.start_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.start_spec
+
+/--
+info: 'ExplicitMajority.Pool.start_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.start_price
+
+/--
+info: 'ExplicitMajority.Pool.first_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.first_cap
+
+/--
+info: 'ExplicitMajority.Pool.Z_le_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Z_le_A
+
+/--
+info: 'ExplicitMajority.Pool.H_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.H_reserve
+
+/--
+info: 'ExplicitMajority.Pool.first_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.first_tail
+
+/--
+info: 'ExplicitMajority.Pool.side_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.side_one
+
+/--
+info: 'ExplicitMajority.Pool.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.cut_eq
+
+/--
+info: 'ExplicitMajority.Pool.cut_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.cut_mean
+
+/--
+info: 'ExplicitMajority.Pool.cube_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.cube_room
+
+/--
+info: 'ExplicitMajority.Pool.common_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.common_fits
+
+/--
+info: 'ExplicitMajority.Pool.overflow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.overflow_le
+
+/--
+info: 'ExplicitMajority.Pool.root_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.root_only
+
+/--
+info: 'ExplicitMajority.Pool.pastAll_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.pastAll_le
+
+/--
+info: 'ExplicitMajority.Pool.side_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.side_count
+
+/--
+info: 'ExplicitMajority.Pool.side_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.side_cost
+
+/--
+info: 'ExplicitMajority.Pool.level_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.level_mix
+
+/--
+info: 'ExplicitMajority.Pool.first_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.first_root
+
+/--
+info: 'ExplicitMajority.Pool.destinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.destinations
+
+/--
+info: 'ExplicitMajority.Pool.center_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.center_destination
+
+/--
+info: 'ExplicitMajority.Side.D_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.D_le
+
+/--
+info: 'ExplicitMajority.Side.TailBudget.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Side.TailBudget.sharp
+
+/--
+info: 'ExplicitMajority.Pool.near_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.near_index
+
+/--
+info: 'ExplicitMajority.Pool.near_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.near_count
+
+/--
+info: 'ExplicitMajority.Pool.near_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.near_root
+
+/--
+info: 'ExplicitMajority.Pool.prefixSize_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.prefixSize_eq
+
+/--
+info: 'ExplicitMajority.Pool.outward_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.outward_size
+
+/--
+info: 'ExplicitMajority.Pool.center_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.center_size
+
+/--
+info: 'ExplicitMajority.Pool.first_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.first_size
+
+/--
+info: 'ExplicitMajority.Pool.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.volume_bound
+
+/--
+info: 'ExplicitMajority.Pool.paid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.paid_sum
+
+/--
+info: 'ExplicitMajority.Pool.first_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.first_paid
+
+/--
+info: 'ExplicitMajority.Pool.next_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.next_level
+
+/--
+info: 'ExplicitMajority.Pool.selected_le' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.selected_le
+
+/--
+info: 'ExplicitMajority.Pool.reference_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.reference_lists
+
+/--
+info: 'ExplicitMajority.Pool.outward_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.outward_lists
+
+/--
+info: 'ExplicitMajority.Pool.center_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.center_lists
+
+/--
+info: 'ExplicitMajority.Pool.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.height_bound
+
+/--
+info: 'ExplicitMajority.Pool.slots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.slots_bound
+
+/--
+info: 'ExplicitMajority.Pool.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.level_sum
+
+/--
+info: 'ExplicitMajority.Pool.forest_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.forest_cost
+
+/--
+info: 'ExplicitMajority.Pool.forest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.forest_bound
+
+/--
+info: 'ExplicitMajority.Pool.side_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.side_price
+
+/--
+info: 'ExplicitMajority.Pool.cube_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.cube_rate
+
+/--
+info: 'ExplicitMajority.Pool.K_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.K_exponent
+
+/--
+info: 'ExplicitMajority.Pool.price_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.price_exponent
+
+/--
+info: 'ExplicitMajority.Pool.side_cost_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.side_cost_exponent
+
+/--
+info: 'ExplicitMajority.Pool.center_cost_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.center_cost_exponent
+
+/--
+info: 'ExplicitMajority.Pool.opening_cost_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.opening_cost_exponent
+
+/--
+info: 'ExplicitMajority.Pool.uncenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.uncenter
+
+/--
+info: 'ExplicitMajority.Pool.block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.block_moment
+
+/--
+info: 'ExplicitMajority.Pool.blocks_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.blocks_moment
+
+/--
+info: 'ExplicitMajority.Pool.Block.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Block.error
+
+/--
+info: 'ExplicitMajority.Pool.Block.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Pool.Block.product_bound
+
 /-!
 ## Executable examples
 
 The two spectral examples are checked in the kernel. The regression tests
-exercise the stack machine on a shared child, the empty table and small copy
-constructions. These tests are independent of the proof declarations above.
+exercise the pool layouts and the signed comparison. Printer cases include
+a shared child, the empty table and small copy constructions. These tests are independent of the proof declarations above.
 -/
 namespace ExplicitMajority.Tests
 
@@ -2466,5 +3164,54 @@ example : ¬Mixer.Spectral (fun _ => Equiv.refl (Fin 2)) := by
 #guard checkCopy 1 1 (by decide)
 #guard checkCopy 2 1 (by decide)
 #guard checkCopy 3 3 (by decide)
+
+end ExplicitMajority.Tests
+
+namespace ExplicitMajority.Tests
+
+private def noShuffle (r : ℕ) (_ : ℕ) := Equiv.refl (Fin r)
+
+private def partialBand : Pool.Shape 4 :=
+  ⟨1,2,2,3,false,by decide,by decide,by decide,.inl rfl⟩
+
+private def dealt : List (List ℕ) :=
+  List.ofFn fun k => List.ofFn (partialBand.shuffle (noShuffle 4) 0
+    (fun j i => 3*j.val + i.val + 1) k)
+
+#guard dealt == [[1,3],[2,0],[4,6],[5,0]]
+
+private def reversedBand : Pool.Shape 4 := { partialBand with reverse := true }
+
+private def reversed : List (List ℕ) :=
+  List.ofFn fun k => List.ofFn (reversedBand.shuffle (noShuffle 4) 0
+    (fun j i => 3*j.val + i.val + 1) k)
+
+#guard reversed == [[3,1],[2,0],[6,4],[5,0]]
+
+private def flipAlternate (i : ℕ) : Equiv.Perm (Fin 4) :=
+  if i % 2 = 0 then Equiv.refl _ else Fin.revPerm
+
+private def splitLanes : List (List ℕ) :=
+  List.ofFn fun k => List.ofFn fun e : Fin 2 =>
+    partialBand.lane flipAlternate 0 (fun j i => 3*j.val+i.val+1) k e ⟨0,by decide⟩
+
+#guard splitLanes == [[1,0],[2,6],[4,0],[5,3]]
+
+private def mixedLengths := partialBand.lengthAt (fun j => 3-j.val)
+
+#guard List.ofFn (Pool.fine flipAlternate 2 mixedLengths) == [1,0,1,0,1,0,1,1]
+#guard List.ofFn (Pool.count
+  (fun _ : Fin 1 => ⟨partialBand,fun _ j => 3-j.val,fun _ _ => Nat.sub_le _ _⟩)
+  flipAlternate) == [1,1,1,2]
+
+private def tinyGate (hi lo : Bool) : List Bool :=
+  let G : Pool.Graphs := fun _ _ => Equiv.refl _
+  let y := fun w : Fin (Round.size 0 1 0) => if w.val = 0 then hi else lo
+  List.ofFn fun i => (Pool.gate G (Pool.start 0 1 false) (Pool.start 0 1 true)
+    (fun _ => 1) 1 0 i).eval y
+
+#guard tinyGate false false == [false,false]
+#guard tinyGate true false == [true,false]
+#guard tinyGate true true == [true,true]
 
 end ExplicitMajority.Tests

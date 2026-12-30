@@ -133,9 +133,11 @@ The same wiring gives the error bound and the cost bound.
 | The price: under the pressure inequalities for `β, ω ≥ 0`, the multiplier of this bound (the sum over the stops, the factor before `Σ c`) is at most `2 (S+1)^{q+1} max(1, C₀ log²(2P) P^γ A^{-β}, (q d_max P / A)^ω)`, so the total cost is at most that times `Σ c`; `2 (S+1)^{q+1}` counts the cost groups (depth, histogram, kind), not rank bands | `retBound_le_price` | `Return/Price.lean` |
 | The 64-output operation on `Fin 64`, with its leaf counts | `leaves_digit64Fin`, `error_band_digit64`, `error_indiv_digit64`, `totalCost_bestRots_le_digit64` | `Return/Instance.lean` |
 
-Not covered here:
-- the layout factor `M₀/P` (lists per position), which turns positions per block into lists;
-- the bound `Σ_b |x_b|² ≲ E D^{c+η}`, which §8.2 obtains from Lemma 6 (formalized below) directly, given a bound on the block mean (`Σ y² = Σ (y − ȳ)² + J ȳ`); this step remains open.
+[Mixed block moments](Pool/Blocks.lean) now give the uncentered
+second-moment bound for a family of blocks with a supplied mean bound.
+[`Pool.Block.product_bound`](Pool/Product.lean) applies it to both stopping
+rules. It remains to prove the mean bound and the layout factor `M₀/P`
+for the transposed lists emitted by each pass.
 
 [ReturnCost](Schedule/ReturnCost.lean) now discharges the numerical pressure
 hypotheses for all three digit sizes using the actual weights and costs.
@@ -177,19 +179,16 @@ Departures from the manuscript's proof:
   per scale. Cauchy–Schwarz is applied with equal weights, which makes the constant `144 (t+1)^5`
   explicit.
 
-Not covered here:
-- constructing the graphs, and the running time;
-- Lemma 7 (the charged pool estimate) for general layouts. The uses in
-  [initialization](Init/Budget.lean) and [final sampling](Global/Sampling.lean) are proved.
+The [charged pool lemma](Pool/Estimate.lean) and the
+[two-resolution estimates](Pool/Groups.lean) apply the mixer to general
+collections of sorted lists. Constructing the spectral graphs and bounding
+the time of their construction remain open.
 
 ## Central and side routing, part 1: the exact operations (the plan's work package)
 
-This is the first part of the plan's work package "Central and side routing" (manuscript §6 "The
-side levels" and §7 "The central passes"). It proves the exact operations of the routing, the
-mixing at two resolutions, and the exact inequalities that the error estimates rest on. Part 2 (the
-next section) proves the signed induction with explicit losses, including paired passes and the
-final pass, and the special sources' estimates; the contracted passes, the side and center budgets
-and initialization are left for a later part (listed at the end of part 2).
+The results here cover the exact operations of manuscript §§6–7.
+Part 2 proves the signed induction, and part 3 applies it to the pooled
+opening and the integer schedule.
 
 | Result | Lean | File |
 |---|---|---|
@@ -222,8 +221,9 @@ identities of §5.4 that it uses. The model and its hypotheses are explained in 
 | The scales and the explicit loss model (§5.4): if every scale is a power of `D` up to a factor two and the exponents satisfy the linear relations `ExpRelations`, `ExpDominated`, then `Relations` holds with `ρ = 4`, and `Dominated` holds once the cap slack `Θ ≥ 8Λ^m` and `D^c ≥ 16Λ^m`; the exponents of §5.4 satisfy those relations: the forward cuts `w_i = u_i − u_{i+2}` at every pass (the first included), the return cuts `u_i` with the first one a parameter `ζ ≥ 1` (the manuscript is `ζ = 1`, `V_1 ≍ D`, so that `(W_1, V_1]` waits for pass 3; the side cut `Z` only decides which permanent ranks above `V_1` go to side level one; `ζ > 1` gives longer first strips), and split and paired passes; (a variant forwarding everything below `D^ζ` at pass 1 also satisfies them; both are specializations of `schedule_exponents_gen`); the reverse Cauchy–Schwarz scaling `a_{i+1}² ≤ 4 N_i a_i` that (eq:band) uses follows from the other half of (eq:moment); at a paired pass `Z_j ≍ D^{t_j+3c}` is above twice both signed means when `D^{3c} ≥ 16Λ^i`, and `K_j < Z_j` when the companion cap is at most `2D^{t_j}Θ` and `4Θ < D^{3c}` | `relations_of_exponents`, `schedule_exponents_wait`, `schedule_exponents`, `schedule_exponents_gen`, `band_rel`, `paired_band_scale`, `comp_cap_lt` | `Routing/Scales.lean` |
 
 What the induction takes as hypotheses, and from where:
-- `FirstPass`: the first pass's marks, squared deviations and drift (Corollary "Pooled counts" and
-  the drift bound of §5.5; §6 is a later part).
+- [`Pool.firstPass`](Pool/FirstPass.lean) proves `FirstPass` from the
+  pooled counts and drift. [`Pool.start_spec`](Pool/Opening.lean) supplies
+  the layouts and actual gates at initialization.
 - `Arrivals.var`, `Arrivals.cvar`: the mixer estimate for each pass's arrivals,
   `σ ≤ κ (marks + dev) + β E`. Its ingredients are proved here: `arrivals_var_le` within a lane, the
   special bands' endpoint deviations at most `6 n_b · dev` (`special_dev_le`, `n_b` special bands),
@@ -239,12 +239,29 @@ The loss: `Λ = loss κ ρ β y₁ v₁ g₀ = y₁ + v₁ + g₀ + 5ρK + 2` wi
 induction loses `Λ^{m+1}` in total. In the manuscript's setting every input is `T^{O(1)}`: `κ`
 (the mixer constant `576 (t+1)^5`, `t = O(T)`, and `T^{O(1)}` bands), `ρ = 4`, `β ≤ 1` (once the
 corner bound gives `r X T^{O(m)} ≤ 𝓔`), and `y₁, v₁, g₀` (Corollary "Pooled counts" and the drift).
-Then `Λ = T^{O(1)}` and the loss is `T^{O(m)}`, within the manuscript's `T^{O(m²)}`. These growth
-statements are not formalized here.
+[`Pool.permanent`](Pool/Permanent.lean) uses the schedule's larger
+allowance `T^((j+13)m)` and proves a total loss of at most
+`T^(2(j+13)m²)` when the number of types is at most `T^j` and the
+arrival coefficients are at most `T^(j+12)`.
 
-The remaining routing work includes the representatives and lane order of
-contracted passes, the corner bound across passes, the side transfers and
-pooled counts, and the space bounds for the actual gates. See the
+## Central and side routing, part 3. Pooled columns and transfers
+
+The [pool proof guide](Pool/README.md) explains the data structures,
+the finite estimates and the remaining connections to the complete round.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Charged pool estimate without an additive error, using a padded last row | `Pool.variance`, `Pool.tails` | [Estimate](Pool/Estimate.lean) |
+| Pooled counts with squared deviation at most `T^(j+12) rA` and signed drift at most `2E` | `Pool.Inputs.pooled`, `Pool.drift` | [Pooled](Pool/Pooled.lean), [Drift](Pool/Drift.lean) |
+| Executable first signed rank formulas and their induction hypotheses | `Pool.opening_spec`, `Pool.start_spec` | [Opening](Pool/Opening.lean) |
+| Mark bounds for side destinations, center overflow and the first comparison | `Pool.destinations`, `Pool.center_destination`, `Pool.side_one` | [Destinations](Pool/Destinations.lean), [SideOne](Pool/SideOne.lean) |
+| Copied side budget and padding space under source and type limits | `Pool.next_level` | [Aggregate](Pool/Aggregate.lean) |
+| Copied central charge given later arrivals and the per-type target | `Pool.returned_center` | [Return](Pool/Return.lean) |
+| Separate price bounds for side trees, center trees and the opening | `Pool.side_cost_exponent`, `Pool.center_cost_exponent`, `Pool.opening_cost_exponent` | [Exponent](Pool/Exponent.lean), [CenterPrice](Pool/CenterPrice.lean) |
+
+The full round still needs the lane order and arrival estimates of later
+passes, the return layouts and their product estimates, and a complete
+accounting of the actual output lists and their costs. See the
 [current proof obligations](EXPLICIT.md#what-remains).
 
 ## Definitions to check
