@@ -45,7 +45,7 @@ theorem permanent (j : ℕ) : ∀ᶠ l : ℕ in atTop, ∀ {r t : ℕ},
     |signedDiff (high l r t) y| ≤ r →
     ∀ {κ β : ℝ}, 0 ≤ κ → κ ≤ (T l:ℝ)^(j+12) → 0 ≤ β → β ≤ (T l:ℝ)^(j+12) →
     let d := passes (j+13) G P Q u w f g
-    d.Arrivals (m l) κ β (E l r) →
+    d.Arrivals (m l) κ β (E l r) (scale l r) →
     d.permSum (m l) ≤ totalLoss j l * E l r := by
   filter_upwards [eventually_ge_atTop 4096, layout_routing (j+13)] with l hl h
   intro r t hr G hg P Q u w f g y hp hq hs hd κ β hk hk' hb hb' d harr

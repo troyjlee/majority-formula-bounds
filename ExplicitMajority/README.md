@@ -224,14 +224,17 @@ What the induction takes as hypotheses, and from where:
 - [`Pool.firstPass`](Pool/FirstPass.lean) proves `FirstPass` from the
   pooled counts and drift. [`Pool.start_spec`](Pool/Opening.lean) supplies
   the layouts and actual gates at initialization.
-- `Arrivals.var`, `Arrivals.cvar`: the mixer estimate for each pass's arrivals,
-  `σ ≤ κ (marks + dev) + β E`. Its ingredients are proved here: `arrivals_var_le` within a lane, the
-  special bands' endpoint deviations at most `6 n_b · dev` (`special_dev_le`, `n_b` special bands),
-  so `κ = 2 (n_o + n_s) · 576 (t+1)^5 · max(1, 6 n_b)`; `lane_var_eq` and `lane_between_le` for
-  `β E`, whose `Δ` is the corner distance of `corner_bound`. The concrete layout of each pass's bands
-  and lanes is not modeled, and the quantitative corner bound (`rT^{O(m)}`, Lemma "Lane order") is a
-  later part.
-- `Arrivals.mass`, `.comp`, `.signed`: the row permutations only move marks (`sum_mixCount`).
+- [Central.received](Central/Accounting.lean) proves the three exact
+  arrival fields for any fixed routing of the ranks.
+- The main variance bound is `κ (marks + dev) + β a_i`, where
+  `a_i = E D^uᵢ`. The companion uses `κ marks + β E`.
+  [Central.main_gap and Central.aux_gap](Central/Corner.lean) check
+  the different centering allowances. [Central.arrivals](Central/Arrivals.lean)
+  supplies the pass-two bounds from the spectral graph, and
+  [Central.third_fits](Central/ThirdCharge.lean) handles pass three.
+  The [remaining band descriptions](Central/Certificate.lean) must
+  supply ordinary and paired intervals, their charges, discrepancies
+  and lane distances from pass four onward.
 - [Layout](Schedule/Layout.lean) proves `Relations` and `Dominated` for the
   computed integer columns, caps and cuts, using [the slack estimates](Global/Slack.lean).
 
@@ -259,9 +262,24 @@ the finite estimates and the remaining connections to the complete round.
 | Copied central charge given later arrivals and the per-type target | `Pool.returned_center` | [Return](Pool/Return.lean) |
 | Separate price bounds for side trees, center trees and the opening | `Pool.side_cost_exponent`, `Pool.center_cost_exponent`, `Pool.opening_cost_exponent` | [Exponent](Pool/Exponent.lean), [CenterPrice](Pool/CenterPrice.lean) |
 
-The full round still needs the lane order and arrival estimates of later
-passes, the return layouts and their product estimates, and a complete
-accounting of the actual output lists and their costs. See the
+## Central and side routing, part 4. Paired passes and permanent outputs
+
+The [central proof guide](Central/README.md) gives the hypotheses and
+the flow of the proofs. The two-step recurrence uses the actual rounded
+cuts. All formulas are independent of the assignment.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Formula evaluation at every pass agrees with the computed counts | `Central.network_read`, `Central.pooled_network` | [Network](Central/Network.lean) |
+| Excess positions and marks for a list, and signed conservation through the final pass | `Central.overflow_length`, `Central.overflow_count`, `Central.finish_signed` | [Excess](Central/Excess.lean), [Finish](Central/Finish.lean) |
+| Cyclic deal, lane distances and first rejoining pass | `Central.second`, `Central.second_close`, `Central.third_main`, `Central.third_fits` | [Second](Central/Second.lean), [Distance](Central/Distance.lean), [Third](Central/Third.lean), [ThirdCharge](Central/ThirdCharge.lean) |
+| Permanent-mark bound for the formula outputs given descriptions from pass four, and the initial signed identity | `Central.verified`, `Central.initial_signed` | [Verified](Central/Verified.lean) |
+| Prices for routed ranks and cap-tree excess gates | `Central.delivery_bound`, `Central.overflow_bound` | [RankPrice](Central/RankPrice.lean), [ExcessPrice](Central/ExcessPrice.lean) |
+| Signed equation after copying and interleaving lists that fit and preserve each sign's count | `Central.round_signed`, `Central.pack_cost` | [Pack](Central/Pack.lean) |
+
+The full round still needs later routing, the ordered return layouts,
+the per-type product bounds, and a complete accounting of the lists,
+their capacities and their costs. See the
 [current proof obligations](EXPLICIT.md#what-remains).
 
 ## Definitions to check
@@ -308,6 +326,9 @@ The following definitions specify the results above.
   `cvar`, `dev` and `permSum`; the hypotheses `Passes.Arrivals`, `Passes.FirstPass`,
   `Passes.Relations` and `Passes.Dominated`; `lossK` and `loss`; `familyDev` and `bandDev`;
   `ExpRelations`, `ExpDominated` and `ScalesOf`.
+- For the central network, see `Central.Routes`, `run`, `trace`,
+  `network`, `finish`, `early`, `builder`, `Bands.Valid`, `Fits`,
+  `Description`, `Room` and `pack` in the [central guide](Central/README.md).
 - For the finite digit operations: `wt` and `IsRankFam`; `splitRange`, `splitSum`, `splitFin`
   and `symFam`; `cell`, `colHeight`, `diagram`, `nonincLists`, `cellVal`, `diagramCheck`,
   `groupEmb` and `diagramOn`; `rank1`, …, `rank64`, their bases and `rank6Split`, `famOf`,

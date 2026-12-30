@@ -25,15 +25,17 @@ for pass `i + 2`, and the rest is permanent (`fwd`, `wait`, `perm`). The means a
   waiting since pass `i − 1` (marks and signed marks; the row permutations only move marks), the
   companion gets exactly the ranks `(Wm i, W i]`, and the **mixer estimate**: the squared deviations
   of the arriving counts are at most `κ` times the arriving marks plus `dev` (the previous pass's
-  first moment `Σ_c(|A − μ_A| + |F − μ_F| + 1)`), plus `β E` for centering across lanes. Within a
+  first moment `Σ_c(|A − μ_A| + |F − μ_F| + 1)`), plus `β a_i` for the main comparison
+  and `β E` for the companion when centering across lanes. Within a
   lane this is `arrivals_var_le` (Lemma 6 for the anchored ordinary bands, `interval_mixer` for the
   special bands), with the special bands' endpoint deviations converted into `dev` by
   `special_dev_le`: the four survivor families sliced to one band deviate by at most `6 · dev` in
   total (each family charges both endpoints, `bandDev_le`). With `n_o` ordinary and `n_s` special
   interval families per sign and `n_b` special bands this gives
   `κ = 2 (n_o + n_s) · 576 (t+1)^5 · max(1, 6 n_b)`. `lane_var_eq` and `lane_between_le` with the
-  corner bound of Lemma "Lane order" give `β E`. The concrete layout of the bands and lanes of each
-  pass is not modeled; the estimate is the hypothesis.
+  corner bound of Lemma "Lane order" give `β E` at full width. At a contraction the main
+  comparison can use the larger `β a_i`, as in §7.4. The companion retains the smaller bound
+  for its separate cap estimate. `Central` supplies the exact arrival identities.
 * `FirstPass` — Corollary "Pooled counts" and the drift bound of §5.5: the first pass receives
   `≤ y₁ a₁` marks with squared deviations `≤ v₁ a₁`, signed total `≤ g₀ E`, and has no companion.
 * `Relations` — the scales of §5.4 with rounding slack `ρ`: allowances `a i` (`𝓔D^{u_i}`, with
@@ -153,7 +155,7 @@ def permSum (i : ℕ) : ℝ := ∑ j ∈ Icc 1 i, (d.perm j + d.excess j)
 /-! ### The hypotheses -/
 
 /-- The arrivals of each pass: exact accounting of the mixing and the mixer estimate. -/
-structure Arrivals (m : ℕ) (κ β E : ℝ) : Prop where
+structure Arrivals (m : ℕ) (κ β E : ℝ) (a : ℕ → ℝ := fun _ => E) : Prop where
   /-- Pass `i + 1` receives the survivors forwarded by pass `i` and the strip waiting since pass
   `i − 1`. -/
   mass : ∀ i, 1 ≤ i → i < m → d.mass (i + 1) + d.cmass (i + 1) = d.fwd i + d.wait (i - 1)
@@ -162,7 +164,7 @@ structure Arrivals (m : ℕ) (κ β E : ℝ) : Prop where
   /-- The same for the signed marks. -/
   signed : ∀ i, 1 ≤ i → i < m → d.signed (i + 1) = d.sfwd i + d.swait (i - 1)
   /-- The mixer estimate for the main arrivals (ordinary bands and special sources). -/
-  var : ∀ i, 2 ≤ i → i ≤ m → d.var i ≤ κ * (d.mass i + d.dev (i - 1)) + β * E
+  var : ∀ i, 2 ≤ i → i ≤ m → d.var i ≤ κ * (d.mass i + d.dev (i - 1)) + β * a i
   /-- The mixer estimate for the companion's arrivals. -/
   cvar : ∀ i, 2 ≤ i → i ≤ m → d.cvar i ≤ κ * d.cmass i + β * E
 
@@ -500,7 +502,7 @@ theorem permSum_zero : d.permSum 0 = 0 := by
 /-- **Signed conservation over the passes**: the arriving signed total of pass `i + 1` plus the
 signed strip still waiting from pass `i` is the first pass's signed total minus the signed
 permanent marks of passes `1, …, i`. -/
-theorem signed_telescope {m : ℕ} {κ β E : ℝ} (harr : d.Arrivals m κ β E) (hfirst : d.W 0 = d.V 0) :
+theorem signed_telescope {m : ℕ} {a : ℕ → ℝ} {κ β E : ℝ} (harr : d.Arrivals m κ β E a) (hfirst : d.W 0 = d.V 0) :
     ∀ i, 1 ≤ i → i < m →
       d.signed (i + 1) + d.swait i =
         d.signed 1 - ∑ j ∈ Icc 1 i, (d.sexcess j + d.sperm j) := by
@@ -534,6 +536,16 @@ section Step
 
 variable {m : ℕ} {a aF : ℕ → ℝ} {E ρ κ β Λ : ℝ}
 
+/-- A uniform centering estimate is sufficient for the scaled induction. -/
+theorem Arrivals.scaled (harr : d.Arrivals m κ β E) (hβ : 0 ≤ β)
+    (hrel : d.Relations m a aF E ρ) : d.Arrivals m κ β E a where
+  mass := harr.mass
+  comp := harr.comp
+  signed := harr.signed
+  cvar := harr.cvar
+  var i hi hm := (harr.var i hi hm).trans (add_le_add_right
+    (mul_le_mul_of_nonneg_left (hrel.floor i (by omega) (by omega)) hβ) _)
+
 theorem sqrt_le_of_le {x X y : ℝ} (hX : 1 ≤ X) (hy : 0 ≤ y) (h : x ≤ X * y ^ 2) :
     √x ≤ X * y := by
   have hXy : 0 ≤ X * y := by positivity
@@ -562,7 +574,7 @@ theorem coef_le {κ β P Kq Λ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hP : 0 
 /-- **The estimates at one pass**, from the invariant: survivors, endpoint deviations, excess, the
 paired squared deviations, and the tails beyond the main forward cut. -/
 theorem pass_est (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hrel : d.Relations m a aF E ρ)
-    (harr : d.Arrivals m κ β E) (hcomp1 : d.cmass 1 = 0) (hΛ : 2 ≤ Λ)
+    (harr : d.Arrivals m κ β E a) (hcomp1 : d.cmass 1 = 0) (hΛ : 2 ≤ Λ)
     (hdom : d.Dominated m a aF Λ) {i : ℕ} (hi : 1 ≤ i) (him : i ≤ m)
     (hinv : Inv d a aF E Λ (lossK κ ρ β) i) :
     0 < d.N i ∧
@@ -752,7 +764,7 @@ theorem inv_one {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0
 
 /-- **One step of the induction**: the invariant at pass `i < m` gives it at pass `i + 1`. -/
 theorem inv_step {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) {i : ℕ} (hi : 1 ≤ i) (him : i < m)
     (hinv : Inv d a aF E Λ (lossK κ ρ β) i) : Inv d a aF E Λ (lossK κ ρ β) (i + 1) := by
@@ -846,13 +858,13 @@ theorem inv_step {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 
     have hv1 := harr.var (i + 1) (by omega) (by omega)
     have hv2 := harr.cvar (i + 1) (by omega) (by omega)
     simp only [Nat.add_sub_cancel] at hv1
-    have hβE : β * E ≤ β * Λ ^ i * a (i + 1) := by
-      calc β * E ≤ β * a (i + 1) := mul_le_mul_of_nonneg_left hai1 hβ
-        _ = β * 1 * a (i + 1) := by ring
+    have hβE : β * E ≤ β * a (i + 1) := mul_le_mul_of_nonneg_left hai1 hβ
+    have hβa : β * a (i + 1) ≤ β * Λ ^ i * a (i + 1) := by
+      calc β * a (i + 1) = β * 1 * a (i + 1) := by ring
         _ ≤ β * Λ ^ i * a (i + 1) :=
             mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hΛ1 hβ) (by linarith)
     have hsum : d.var (i + 1) + d.cvar (i + 1) ≤
-        κ * (d.mass (i + 1) + d.cmass (i + 1)) + κ * d.dev i + 2 * (β * E) := by
+        κ * (d.mass (i + 1) + d.cmass (i + 1)) + κ * d.dev i + 2 * (β * a (i + 1)) := by
       linarith
     have hκm : κ * (d.mass (i + 1) + d.cmass (i + 1)) ≤
         κ * ((2 * ρ * Kq + 2) * Λ ^ i * a (i + 1)) := mul_le_mul_of_nonneg_left hmc hκ
@@ -916,7 +928,7 @@ theorem inv_step {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 
 
 /-- The invariant holds at every pass. -/
 theorem inv_all {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) : ∀ i, 1 ≤ i → i ≤ m → Inv d a aF E Λ (lossK κ ρ β) i := by
   intro i hi
@@ -930,7 +942,7 @@ theorem inv_all {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0
 /-- **The final pass**: pass `m` returns everything (`V m = 0`), so with every strip rejoined the
 permanent marks of all `m` passes number at most `Λ^{m+1} E`. -/
 theorem permanent_le {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) : d.permSum m ≤ Λ ^ (m + 1) * E := by
   obtain ⟨hl1, -, -, hl4⟩ := loss_ge hκ hβ hrel.rho hy hv hg
@@ -967,7 +979,7 @@ theorem permanent_le {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (h
   `Σ(|A − μ_A| + |F − μ_F| + 1) + N_i|μ_A + μ_F| ≤ 4ρK Λ^i a_{i+1}` (`N_i(μ_A + μ_F)` is the signed
   total). -/
 theorem signed_induction {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) :
     ∀ i, 1 ≤ i → i ≤ m →
@@ -1082,7 +1094,7 @@ direction, `a_{i+1}² ≤ ρ N_i a_i` (both hold for the manuscript's scales, (e
 signed-mean scale the tail bound pays; below it, `z` is at most that scale and the band holds at
 most all survivors. -/
 theorem band_le {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) {i : ℕ} (hi : 1 ≤ i) (him : i ≤ m) (hunp : d.cmass i = 0)
     (hcs' : a (i + 1) ^ 2 ≤ ρ * (d.N i * a i)) {z : ℕ} (hz : 1 ≤ z) :
@@ -1154,7 +1166,7 @@ actual signed means; a band above the actual means but below this threshold is n
 `Z_j ≍ D^{t_j+3c}` exceeds this threshold (`paired_band_scale`); they hold only main ranks when also
 `K_j < z` (`pairing_above_cap`, `comp_cap_lt`). -/
 theorem band_le_above {y₁ v₁ g₀ : ℝ} (hκ : 0 ≤ κ) (hβ : 0 ≤ β) (hy : 0 ≤ y₁) (hv : 0 ≤ v₁)
-    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E)
+    (hg : 0 ≤ g₀) (hm : 1 ≤ m) (hrel : d.Relations m a aF E ρ) (harr : d.Arrivals m κ β E a)
     (h1 : d.FirstPass a E y₁ v₁ g₀) (hΛ : loss κ ρ β y₁ v₁ g₀ ≤ Λ)
     (hdom : d.Dominated m a aF Λ) {i : ℕ} (hi : 1 ≤ i) (him : i ≤ m) {z : ℕ} (hz : 2 ≤ z)
     (hzsep : 2 * Λ ^ i * (a (i + 1) + aF (i - 1)) ≤ d.N i * ((z - 1 : ℕ) : ℝ)) :

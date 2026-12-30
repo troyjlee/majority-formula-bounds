@@ -23,8 +23,8 @@ with the following properties. Each row is a premise of `explicit`.
 | Hypothesis | Remaining work |
 | --- | --- |
 | `Y.Graphs` | Produce three matching permutations for every positive width and prove that the [spectral test](Mixer/Certificate.lean) accepts them. The checker decides a proposed graph. The family still has to be constructed. |
-| `Y.Sound` | Assemble [`Step.gate` and `Step.order`](Round/Step.lean) and prove `Step.Preserves`. Construct the later contracted passes with their lane order and arrival proofs. Enumerate the returned and transferred lists, establish the return product and type bounds, and prove that the copied, padded layout preserves the signed difference. |
-| `Y.Prices` | Combine the separate prices for side trees and the opening with costs for shared caps, later passes and returns. Verify coverage by the schedule, including the number of occurrences of each source and the remaining finite-width and rounding losses. |
+| `Y.Sound` | Choose the remaining routes and prove [band descriptions](Central/Certificate.lean) from pass four, including lane order and the representative estimates at contractions. Construct the ordered return and transfer lists with their product and type bounds. Prove the lists fit, preserve each sign's total and maintain the next layout's invariant in [Step.Preserves](Round/Step.lean). |
+| `Y.Prices` | Implement the private and shared cap trees for the priced layout. Combine the opening and side estimates with the local prices for paired bands, excesses and copying. Check all source multiplicities, return costs and finite-width losses against the schedule. |
 | `Y.design.Generates` | Give one finite binary stack program producing the [compiled shared circuit](Printer/Generator.lean) from each sufficiently large query in polynomial time. This includes computing graphs, local searches, rotations, arithmetic on counts and labels, and building the circuit table. |
 
 The first three hypotheses already give correctness and the leaf estimate by
@@ -83,8 +83,8 @@ bounds used to check the lists sent to the next round.
   to the first pass of the signed induction starting from `Init.Budget`.
   For subsequent rounds [`Pool.opening_spec`](Pool/Opening.lean) takes
   sorted source lists and a valid description of the marks and dimensions.
-  [`Pool.permanent`](Pool/Permanent.lean) needs the later arrival equations
-  and mixer bounds. The first-pass and schedule hypotheses are discharged.
+  [`Pool.permanent`](Pool/Permanent.lean) supplies the first-pass and
+  schedule hypotheses for the signed induction.
 - [`Pool.destinations`](Pool/Destinations.lean) and
   [`Pool.side_one`](Pool/SideOne.lean) bound the marks sent to each side
   destination. [`Pool.next_level`](Pool/Aggregate.lean) checks the copied
@@ -96,6 +96,31 @@ bounds used to check the lists sent to the next round.
   `D^(preCopy + ε)` for each of the three forests, for every positive
   `ε` and sufficiently large inputs. The shared merge above the private
   caps and the remaining passes still need their cost proofs.
+
+### Central passes
+
+The [central guide](Central/README.md) follows the formulas and the
+proofs through the terminal cut. [`Central.network_read`](Central/Network.lean)
+proves that the raw lists computed by the formulas have exactly the
+counts of the two-step recurrence. For arbitrary fixed routes,
+[`Central.finish_signed`](Central/Finish.lean) recovers the signed input
+difference from permanent outputs and omitted side slots. This part
+uses no spectral hypothesis.
+
+[`Central.verified`](Central/Verified.lean) also bounds the total
+permanent marks by `T^(2(j+13)m²) E` under the input, graph and band
+hypotheses. The first three passes have explicit destinations. Lean
+verifies both variance estimates at pass two and the combination of
+the two paired intervals and the delayed prefix at pass three. From
+pass four onward the proof requires descriptions of the bands, their
+endpoint charges, representative errors and lane distances. The first
+contracted receiver is pass five.
+
+[`Central.round_signed`](Central/Pack.lean) proves the signed equation
+after copying and padding when the reorganized lists have room and
+preserve the total count of each sign. [`Central.delivery_bound`](Central/RankPrice.lean)
+and [`Central.overflow_bound`](Central/ExcessPrice.lean) price the routed
+bands and the common-cap excess gates separately.
 
 ### Local analysis and the schedule
 
@@ -157,6 +182,7 @@ From the repository root, run `lake --wfail build ExplicitMajority ExplicitMajor
 or `./check.sh --replay` for both packages and kernel replay.
 [The audit](../ExplicitMajorityChecks.lean) checks axiom dependencies and
 includes executable tests for the spectral checker, partial and reversed
-rows, the lane permutations, and signed comparison gates. The printer tests
+rows, lane permutations, paired cancellation, delayed strips, cap
+overflow, copying and padding. The printer tests
 use the exponential-size copy construction to exercise the stack machine
 independently of the one-round theorem.

@@ -95,12 +95,14 @@ is uniform over levels, including the distant ones.
 
 ## Remaining connections
 
-The full round still needs to form the later pass tables, prove their
-arrival identities and mixer estimates, and select the returned lists
-from the actual gates. In particular, one must construct the transposed
-blocks, bound their means and list multiplicities, and verify the product
-target. The concrete assembly must also enumerate the side slices and
-their types, relate them to the source allowances, preserve the signed
-difference across padding and copying, and sum all costs. These are
+The [central network](../Central/README.md) computes the later pass
+tables and proves the exact arrival identities for every route. The
+variance estimates need band descriptions from pass four onward.
+The full round must select and transpose the permanent lists, bound
+their means and multiplicities, and verify the product target. The
+assembly must also enumerate the side slices and their types, check
+the source allowances, and sum all costs. The [packing proof](../Central/Pack.lean)
+needs a length bound and conservation of each sign's marks after the
+lists have been reorganized. These are
 parts of the `Sound` and `Prices` premises of
 [`Algorithm.explicit`](../Round/Assembly.lean).

@@ -87,7 +87,7 @@ theorem returned_center (j : ℕ) : ∀ᶠ l : ℕ in atTop, ∀ {r t : ℕ},
     |signedDiff (high l r t) y| ≤ r →
     ∀ {κ β : ℝ}, 0 ≤ κ → κ ≤ (T l:ℝ)^(j+12) → 0 ≤ β → β ≤ (T l:ℝ)^(j+12) →
     let d := passes (j+13) G P Q u w f g
-    d.Arrivals (m l) κ β (E l r) →
+    d.Arrivals (m l) κ β (E l r) (scale l r) →
     ∀ {ι : Type} [Fintype ι] (X : ι → Profile (copies l*r)), Fintype.card ι ≤ T l^j →
     (marks X:ℝ) ≤ d.permSum (m l) →
     (∀ i, (((X i).shape.lists * (X i).marks:ℕ):ℝ) ≤ target j l r) →

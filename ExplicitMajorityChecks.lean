@@ -3116,11 +3116,818 @@ info: 'ExplicitMajority.Pool.Block.product_bound' depends on axioms: [propext, C
 #guard_msgs in
 #print axioms ExplicitMajority.Pool.Block.product_bound
 
+/-! ## Central passes -/
+
+/--
+info: 'ExplicitMajority.Routing.Passes.Arrivals.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Routing.Passes.Arrivals.scaled
+
+/--
+info: 'ExplicitMajority.Central.received' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.received
+
+/--
+info: 'ExplicitMajority.Central.arrivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.arrivals
+
+/--
+info: 'ExplicitMajority.Central.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.balance
+
+/--
+info: 'ExplicitMajority.Central.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.complete
+
+/--
+info: 'ExplicitMajority.Central.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.conserved
+
+/--
+info: 'ExplicitMajority.Central.Bands.charge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.Bands.charge_nonneg
+
+/--
+info: 'ExplicitMajority.Central.Bands.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.Bands.multiplier
+
+/--
+info: 'ExplicitMajority.Central.Bands.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.Bands.mix
+
+/--
+info: 'ExplicitMajority.Central.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.permanent
+
+/--
+info: 'ExplicitMajority.Central.finish_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.finish_bound
+
+/--
+info: 'ExplicitMajority.Central.later_of_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.later_of_description
+
+/--
+info: 'ExplicitMajority.Central.padded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.padded_count
+
+/--
+info: 'ExplicitMajority.Central.rank_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rank_eval
+
+/--
+info: 'ExplicitMajority.Central.wire_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.wire_eval
+
+/--
+info: 'ExplicitMajority.Central.delta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.delta_le
+
+/--
+info: 'ExplicitMajority.Central.full_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.full_width
+
+/--
+info: 'ExplicitMajority.Central.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.gap_bound
+
+/--
+info: 'ExplicitMajority.Central.main_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.main_gap
+
+/--
+info: 'ExplicitMajority.Central.aux_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.aux_gap
+
+/--
+info: 'ExplicitMajority.Central.single_pile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.single_pile
+
+/--
+info: 'ExplicitMajority.Central.shift_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.shift_card
+
+/--
+info: 'ExplicitMajority.Central.pile_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pile_fine
+
+/--
+info: 'ExplicitMajority.Central.centered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.centered_eq
+
+/--
+info: 'ExplicitMajority.Central.centered_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.centered_relabel
+
+/--
+info: 'ExplicitMajority.Central.idle_walk' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.idle_walk
+
+/--
+info: 'ExplicitMajority.Central.mixerWalk_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.mixerWalk_eq
+
+/--
+info: 'ExplicitMajority.Central.deal_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.deal_variance
+
+/--
+info: 'ExplicitMajority.Central.value_listOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.value_listOn
+
+/--
+info: 'ExplicitMajority.Central.count_append' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.count_append
+
+/--
+info: 'ExplicitMajority.Central.count_listOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.count_listOn
+
+/--
+info: 'ExplicitMajority.Central.deliver_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.deliver_count
+
+/--
+info: 'ExplicitMajority.Central.value_append' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.value_append
+
+/--
+info: 'ExplicitMajority.Central.deliver_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.deliver_value
+
+/--
+info: 'ExplicitMajority.Central.pile_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pile_cyclic
+
+/--
+info: 'ExplicitMajority.Central.dealt_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.dealt_close
+
+/--
+info: 'ExplicitMajority.Central.clip_distance' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.clip_distance
+
+/--
+info: 'ExplicitMajority.Central.clip_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.clip_close
+
+/--
+info: 'ExplicitMajority.Central.second_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.second_close
+
+/--
+info: 'ExplicitMajority.Central.marks_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.marks_low
+
+/--
+info: 'ExplicitMajority.Central.marks_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.marks_high
+
+/--
+info: 'ExplicitMajority.Central.pile_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pile_total
+
+/--
+info: 'ExplicitMajority.Central.interval_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.interval_card
+
+/--
+info: 'ExplicitMajority.Central.pile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pile_mass
+
+/--
+info: 'ExplicitMajority.Central.pile_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pile_signed
+
+/--
+info: 'ExplicitMajority.Central.nodeGate_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.nodeGate_mark
+
+/--
+info: 'ExplicitMajority.Central.mergeSize_le' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.mergeSize_le
+
+/--
+info: 'ExplicitMajority.Central.emits_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.emits_count
+
+/--
+info: 'ExplicitMajority.Central.emits_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.emits_length
+
+/--
+info: 'ExplicitMajority.Central.overflow_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.overflow_length
+
+/--
+info: 'ExplicitMajority.Central.overflow_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.overflow_count
+
+/--
+info: 'ExplicitMajority.Central.nodeGate_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.nodeGate_price
+
+/--
+info: 'ExplicitMajority.Central.emits_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.emits_price
+
+/--
+info: 'ExplicitMajority.Central.overflow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.overflow_bound
+
+/--
+info: 'ExplicitMajority.Central.piece_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.piece_eq
+
+/--
+info: 'ExplicitMajority.Central.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.piece_bound
+
+/--
+info: 'ExplicitMajority.Central.cyclic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cyclic_eq
+
+/--
+info: 'ExplicitMajority.Central.cyclic_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cyclic_anti
+
+/--
+info: 'ExplicitMajority.Central.cyclic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cyclic_sum
+
+/--
+info: 'ExplicitMajority.Central.cyclic_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cyclic_distance
+
+/--
+info: 'ExplicitMajority.Central.count_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.count_finish
+
+/--
+info: 'ExplicitMajority.Central.atPass_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.atPass_count
+
+/--
+info: 'ExplicitMajority.Central.finish_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.finish_count
+
+/--
+info: 'ExplicitMajority.Central.finish_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.finish_signed
+
+/--
+info: 'ExplicitMajority.Central.return_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.return_one
+
+/--
+info: 'ExplicitMajority.Central.forward_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.forward_le
+
+/--
+info: 'ExplicitMajority.Central.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.factor_le
+
+/--
+info: 'ExplicitMajority.Central.first_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.first_variance
+
+/--
+info: 'ExplicitMajority.Central.empty_pile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.empty_pile
+
+/--
+info: 'ExplicitMajority.Central.high_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.high_position
+
+/--
+info: 'ExplicitMajority.Central.at_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.at_position
+
+/--
+info: 'ExplicitMajority.Central.packed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.packed_count
+
+/--
+info: 'ExplicitMajority.Central.interleave_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.interleave_signed
+
+/--
+info: 'ExplicitMajority.Central.interleave_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.interleave_cost
+
+/--
+info: 'ExplicitMajority.Central.joint_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.joint_valid
+
+/--
+info: 'ExplicitMajority.Central.joint_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.joint_mixed
+
+/--
+info: 'ExplicitMajority.Central.endpoint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.endpoint_le
+
+/--
+info: 'ExplicitMajority.Central.joint_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.joint_charge
+
+/--
+info: 'ExplicitMajority.Central.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.across
+
+/--
+info: 'ExplicitMajority.Central.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.perturb
+
+/--
+info: 'ExplicitMajority.Central.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.replacement
+
+/--
+info: 'ExplicitMajority.Central.read_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.read_join
+
+/--
+info: 'ExplicitMajority.Central.first_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.first_read
+
+/--
+info: 'ExplicitMajority.Central.network_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.network_read
+
+/--
+info: 'ExplicitMajority.Central.pooled_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pooled_network
+
+/--
+info: 'ExplicitMajority.Central.duplicate_length' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.duplicate_length
+
+/--
+info: 'ExplicitMajority.Central.duplicate_value' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.duplicate_value
+
+/--
+info: 'ExplicitMajority.Central.pack_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pack_signed
+
+/--
+info: 'ExplicitMajority.Central.pack_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pack_cost
+
+/--
+info: 'ExplicitMajority.Central.round_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.round_signed
+
+/--
+info: 'ExplicitMajority.Central.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.ends
+
+/--
+info: 'ExplicitMajority.Central.marks_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.marks_ends
+
+/--
+info: 'ExplicitMajority.Central.parallel_pile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.parallel_pile
+
+/--
+info: 'ExplicitMajority.Central.rowPair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rowPair_total
+
+/--
+info: 'ExplicitMajority.Central.exact_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.exact_fit
+
+/--
+info: 'ExplicitMajority.Central.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.within
+
+/--
+info: 'ExplicitMajority.Central.from_lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.from_lanes
+
+/--
+info: 'ExplicitMajority.Central.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pair_bound
+
+/--
+info: 'ExplicitMajority.Central.padded_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.padded_price
+
+/--
+info: 'ExplicitMajority.Central.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rank_bound
+
+/--
+info: 'ExplicitMajority.Central.wire_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.wire_bound
+
+/--
+info: 'ExplicitMajority.Central.delivery_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.delivery_bound
+
+/--
+info: 'ExplicitMajority.Central.sources_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.sources_mix
+
+/--
+info: 'ExplicitMajority.Central.sum_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.sum_columns
+
+/--
+info: 'ExplicitMajority.Central.sources_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.sources_charge
+
+/--
+info: 'ExplicitMajority.Central.rejoin_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rejoin_fits
+
+/--
+info: 'ExplicitMajority.Central.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.trace_eq
+
+/--
+info: 'ExplicitMajority.Central.second_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.second_main
+
+/--
+info: 'ExplicitMajority.Central.second_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.second_aux
+
+/--
+info: 'ExplicitMajority.Central.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.second
+
+/--
+info: 'ExplicitMajority.Central.runLen_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.runLen_eq
+
+/--
+info: 'ExplicitMajority.Central.runLen_dist' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.runLen_dist
+
+/--
+info: 'ExplicitMajority.Central.pair_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.pair_dist
+
+/--
+info: 'ExplicitMajority.Central.mixed_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.mixed_spread
+
+/--
+info: 'ExplicitMajority.Central.cyclic_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.cyclic_spread
+
+/--
+info: 'ExplicitMajority.Central.spread_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.spread_add
+
+/--
+info: 'ExplicitMajority.Central.no_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.no_tail
+
+/--
+info: 'ExplicitMajority.Central.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.tails
+
+/--
+info: 'ExplicitMajority.Central.excessRanks_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.excessRanks_count
+
+/--
+info: 'ExplicitMajority.Central.output_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.output_count
+
+/--
+info: 'ExplicitMajority.Central.strip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.strip_le
+
+/--
+info: 'ExplicitMajority.Central.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.second_cut
+
+/--
+info: 'ExplicitMajority.Central.third_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.third_main
+
+/--
+info: 'ExplicitMajority.Central.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.rounded
+
+/--
+info: 'ExplicitMajority.Central.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.reference
+
+/--
+info: 'ExplicitMajority.Central.gap_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.gap_nine
+
+/--
+info: 'ExplicitMajority.Central.six_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.six_le
+
+/--
+info: 'ExplicitMajority.Central.main_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.main_le
+
+/--
+info: 'ExplicitMajority.Central.third_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.third_fits
+
+/--
+info: 'ExplicitMajority.Central.unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.unsplit
+
+/--
+info: 'ExplicitMajority.Central.odd_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.odd_empty
+
+/--
+info: 'ExplicitMajority.Central.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.extend
+
+/--
+info: 'ExplicitMajority.Central.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.verified
+
+/--
+info: 'ExplicitMajority.Central.initial_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ExplicitMajority.Central.initial_signed
+
 /-!
 ## Executable examples
 
 The two spectral examples are checked in the kernel. The regression tests
-exercise the pool layouts and the signed comparison. Printer cases include
+exercise pooling, paired cancellation, overflow, delayed routing and padding.
+Printer cases include
 a shared child, the empty table and small copy constructions. These tests are independent of the proof declarations above.
 -/
 namespace ExplicitMajority.Tests
@@ -3213,5 +4020,65 @@ private def tinyGate (hi lo : Bool) : List Bool :=
 #guard tinyGate false false == [false,false]
 #guard tinyGate true false == [true,false]
 #guard tinyGate true true == [true,true]
+
+end ExplicitMajority.Tests
+
+namespace ExplicitMajority.Tests
+
+open Central
+
+private def alternate : Edge 1 2 :=
+  fun _ _ _ q => ⟨q%2, Nat.mod_lt _ (by decide)⟩
+
+-- The first three marks of the main low list cancel against the companion.
+#guard List.ofFn (pile alternate 0 3 (fun _ => 5) (fun _ => -3) false) == [0,0]
+#guard List.ofFn (pile alternate 3 4 (fun _ => 5) (fun _ => -3) false) == [0,1]
+#guard List.ofFn (pile alternate 4 8 (fun _ => 5) (fun _ => -3) false) == [1,0]
+#guard List.ofFn (pile alternate 0 8 (fun _ => -5) (fun _ => 3) true) == [1,1]
+
+private def paired : Lists (Fin 2) 1 :=
+  fun aux h _ => if aux then (if h then [.var 1] else []) else
+    (if h then [] else [.var 0])
+
+private def pairBits (x y : Bool) :=
+  [false,true].map fun h => (wire (fun _ => 1) paired 1 1 false h 0 0).eval ![x,y]
+
+#guard pairBits false false == [false,false]
+#guard pairBits true false == [false,true]
+#guard pairBits false true == [false,true]
+#guard pairBits true true == [true,true]
+
+private def comparatorCounts (x y : Bool) (h : Bool) :=
+  let z := ![x,y]
+  let B := deliver (fun _ => 1) paired 1 1 alternate 0 1 h
+  List.ofFn fun k => count z h (B k)
+
+#guard comparatorCounts true false false == [0,0]
+#guard comparatorCounts true false true == [0,0]
+#guard comparatorCounts true true false == [1,0]
+#guard comparatorCounts false false true == [1,0]
+
+private def spill (h x y : Bool) :=
+  (overflow (fun _ => 1) h 1 [.var 0,.var 1]).map (Formula.eval ![x,y])
+
+#guard spill false true false == [false]
+#guard spill false true true == [true]
+#guard spill true false true == [true]
+#guard spill true false false == [false]
+#guard (overflow (fun _ : Fin 1 => 1) false 4 [.var 0,.var 0]).isEmpty
+
+-- The two lanes have opposite surviving signs. Three waiting ranks
+-- add two low marks to the first lane and two high marks to the second.
+private def joined (h : Bool) :=
+  List.ofFn (rejoin (r := 1) (fun _ => Equiv.refl _) 1 3 6 ![5,-4] ![-3,1] (fun _ => 3) h)
+#guard joined false == [4,1]
+#guard joined true == [1,5]
+
+private def paddedPair (x : Bool) :=
+  List.ofFn fun j : Fin 3 => List.ofFn fun e : Fin 2 =>
+    (pick (fun _ => duplicate 2 [.var 0]) j e).eval ![x]
+
+#guard paddedPair false == [[false,false],[false,false],[true,false]]
+#guard paddedPair true == [[true,true],[true,true],[true,false]]
 
 end ExplicitMajority.Tests
