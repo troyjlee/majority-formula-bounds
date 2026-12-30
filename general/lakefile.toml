@@ -1,0 +1,29 @@
+name = "GeneralMajority"
+version = "0.1.0"
+defaultTargets = ["GeneralMajority", "GeneralMajorityChecks"]
+moreLeanArgs = ["--tstack=65536"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.all = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Shared"
+srcDir = "vendor/note151"
+globs = ["Shared.+"]
+
+[[lean_lib]]
+name = "Majority"
+srcDir = "vendor/note151"
+globs = ["Majority.+"]
+
+[[lean_lib]]
+name = "GeneralMajority"
+
+[[lean_lib]]
+name = "GeneralMajorityChecks"
